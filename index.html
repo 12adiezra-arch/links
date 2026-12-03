@@ -12,7 +12,7 @@
 <link rel="icon" href="img/adi.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Cinzel:wght@600&display=swap" rel="stylesheet">
 <style>
   /* דף הקישורים - 3.12.2026: בסגנון דף הקישורים של נטלי מילוא (nataliemilo.co.il/instalinks), אווירת פינטרסט:
      רקע בהיר ונקי, שם באותיות מרווחות, כרטיסים לבנים אחידים עם מוקאפ, שורה אחת לכל מוצר, כל הכרטיס לחיץ. */
@@ -40,9 +40,12 @@
   .brand { text-align: center; margin-bottom: 30px; }
   .brand .mark { width: 30px; height: 30px; color: var(--gold); display: block; margin: 0 auto 12px; }
   .brand .name {
-    font-family: "Assistant", system-ui, sans-serif;
-    font-weight: 600; font-size: 25px; letter-spacing: .38em; color: var(--ink);
-    direction: ltr; padding-left: .38em; /* מאזן את הריווח של האות האחרונה */
+    /* עדי, 3.12: אופציה 3 - אותיות קלאסיות בזהב, כמו הלוגואים של הקורסים */
+    font-family: "Cinzel", serif;
+    font-weight: 600; font-size: 31px; letter-spacing: .22em; line-height: 1.15;
+    background: linear-gradient(135deg, #8a5a1c 0%, #d9a94f 40%, #f3d58c 55%, #b9832f 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    direction: ltr; padding-left: .22em; /* מאזן את הריווח של האות האחרונה */
   }
   .brand .tag {
     margin-top: 10px; font-size: 16px; color: var(--ink-soft);
@@ -87,7 +90,7 @@
 
   @media (min-width: 760px) {
     .wrap { padding-top: 64px; }
-    .brand .name { font-size: 28px; }
+    .brand .name { font-size: 36px; }
   }
   @media (prefers-reduced-motion: reduce) { .card, .social a { transition: none; } }
 </style>
