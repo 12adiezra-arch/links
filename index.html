@@ -158,6 +158,17 @@
   }
   .tray .btn:active { box-shadow: 0 1px 0 #A8741F; }
 
+  /* שחיתות בפשטות (live since 3.12 20:00) */
+  .shch { background: var(--cocoa); color: var(--cream); box-shadow: 0 10px 24px rgba(38, 21, 15, .25); }
+  .shch .pic { position: relative; aspect-ratio: 16 / 8; background: var(--cocoa); }
+  .shch .pic > img:not(.logo) { width: 100%; height: 100%; object-fit: cover; object-position: center 50%; display: block; }
+  .shch .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--cocoa) 0, var(--cocoa) 6%, rgba(38, 21, 15, .5) 42%, transparent 78%); }
+  .shch .pic .logo { position: absolute; z-index: 1; right: 12px; bottom: 6px; width: 42%; max-width: 190px; height: auto; filter: drop-shadow(0 3px 10px rgba(0, 0, 0, .55)); }
+  .shch .body { padding: 0 16px 14px; margin-top: -2px; position: relative; }
+  .shch .lead { font-size: 15px; font-weight: 500; }
+  .shch .btn { margin-top: 12px; background: linear-gradient(135deg, #FFE7A3, #E8B04B); color: var(--cocoa); box-shadow: 0 4px 0 #A8741F; }
+  .shch .btn:active { box-shadow: 0 1px 0 #A8741F; }
+
   /* Kit */
   .kit {
     background: #fff;
@@ -233,6 +244,22 @@
     </header>
 
     <div class="cards">
+      <section class="card shch" aria-labelledby="shch-title">
+        <div class="pic">
+          <span class="badge soon"><i></i>חדש!</span>
+          <img src="img/shchitut.webp" alt="עוגיות קראמבל קינדר בתבניות זהב">
+          <img class="logo" src="img/logo-shchitut.webp" alt="">
+        </div>
+        <div class="body">
+          <h2 id="shch-title" class="sr-only">שחיתות בפשטות</h2>
+          <p class="lead">13 קינוחים מושחתים, ב-15 עד 30 דקות של עבודה.</p>
+          <a class="btn" href="shchitut/?utm_source=ig&amp;utm_medium=social&amp;utm_content=links_page">
+            אני רוצה את שחיתות בפשטות
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </a>
+        </div>
+      </section>
+
       <section class="card tray" aria-labelledby="tray-title">
         <div class="pic">
           <span class="badge soon"><i></i>זמין עכשיו</span>
@@ -252,7 +279,7 @@
       <section class="card fruit" aria-labelledby="fruit-title">
         <div class="pic">
           <span class="badge"><i></i>זמין עכשיו</span>
-          <img src="img/fruit.webp" width="720" height="540" alt="קופסה עם קינוחי פירות קפואים בציפוי שוקולד">
+          <img src="img/fruit.webp" width="720" height="540" alt="קופסה עם קינוחי פירות בציפוי שוקולד">
           <img class="logo" src="img/logo-fruit.webp" width="520" height="237" alt="">
         </div>
         <div class="body">
