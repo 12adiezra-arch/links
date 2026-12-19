@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>באנדל הקינוחים המושלם - 3 קורסים + ספר מתכונים במתנה | עדי עזרא</title>
+<meta name="description" content="קינוחי פירות, מגש של מיליון דולר ושחיתות בפשטות - 40 מתכונים, שיעורים מצולמים, וספר מתכונים עם יותר מ-70 קינוחים במתנה.">
+<meta property="og:title" content="באנדל הקינוחים המושלם">
+<meta property="og:description" content="3 קורסים + ספר מתכונים במתנה - מבצע סוף שנה">
+<meta property="og:image" content="https://links.adiiiezra.co.il/bundle/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* העיצוב שנבחר (עדי 19.12: "א") - כמו הבאנדל של גפן: שטוח, שחור-לבן-אפור, צבע אחד בולט */
+:root{--black:#0b0a09;--ink:#1b1714;--gray:#efefef;--accent:#f2c14e;--red:#ff7b6e;--brown:#8a5a2b;--cream:#fbf5ec}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Assistant',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+
+/* פס עליון - מבצע סוף שנה (בלי מחיר) */
+.bar{position:sticky;top:0;z-index:50;background:var(--accent);color:#111;text-align:center;padding:8px 10px;font-weight:700;font-size:15px}
+.bar .clock{display:inline-flex;gap:5px;margin-right:8px;direction:ltr;align-items:center}
+.bar .clock span{background:#111;color:#fff;border-radius:4px;padding:0 6px;font-weight:800;font-variant-numeric:tabular-nums}
+.bar .clock .lbl{background:none;color:#111;padding:0}
+
+/* כפתור */
+.btn{display:block;width:100%;max-width:340px;margin:26px auto 0;padding:15px 18px;border-radius:4px;text-align:center;text-decoration:none;font-weight:700;font-size:18px;line-height:1.25;color:#111;background:var(--accent)}
+.btn:active{transform:translateY(1px)}
+
+/* 1. פתיחה */
+.hero{background:var(--black);color:#fff;padding:44px 0 40px}
+.hero h1{font-size:30px;line-height:1.22;font-weight:800;text-align:center}
+.hero .gold{color:var(--accent);font-size:27px;line-height:1.25;font-weight:800;text-align:center;margin-top:22px}
+.hero .sub{font-size:20px;line-height:1.5;text-align:center;margin-top:22px;color:#f4f1ec}
+.hero .ig{width:100%;max-width:360px;margin:30px auto 0;border-radius:12px;background:#fff}
+
+/* שורת הודעות - בלי החלקה, הכול גלוי */
+.proofs{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin-top:24px}
+.proofs img{width:100%;border-radius:10px;cursor:zoom-in;background:#222;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hint{text-align:center;font-size:14px;opacity:.7;margin-top:10px}
+
+/* כהה */
+.dark{background:var(--black);color:#fff;padding:44px 0}
+.dark h2{font-size:30px;font-weight:800;text-align:center;line-height:1.25}
+
+/* 3. הוכחה על תמונה */
+.photo{position:relative;color:#fff;padding:50px 0;background:#2a221c url('img/shchitut-all.webp') center/cover}
+.photo:after{content:"";position:absolute;inset:0;background:rgba(70,70,70,.82)}
+.photo .wrap{position:relative;z-index:1}
+.photo p{font-size:21px;font-weight:700;line-height:1.45;text-align:center;margin-top:12px}
+.photo p.big{font-size:23px;font-weight:800}
+
+/* לבן */
+.white{padding:48px 0}
+.white h2{font-size:28px;font-weight:800;line-height:1.25;text-align:center}
+.white p{font-size:19px;line-height:1.55;text-align:center;margin-top:14px}
+.white p.b{font-weight:800}
+.u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:#111}
+
+/* 6. מה כולל */
+.inc{background:var(--gray);padding:50px 0}
+.inc h2{font-size:32px;font-weight:800;text-align:center}
+.item{margin-top:36px}
+.item h3{font-size:22px;font-weight:800;text-align:right}
+.item p{font-size:18.5px;line-height:1.55;margin-top:10px;text-align:right}
+.item .val{font-weight:800;margin-top:12px;font-size:19px}
+.item img{margin-top:10px;width:100%;mix-blend-mode:multiply}
+
+/* 7. מתנה */
+.gift{padding:44px 0;text-align:center}
+.gift h3{font-size:23px;font-weight:800;line-height:1.35}
+.gift .giftline{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+.gift .giftline svg{flex:0 0 30px}
+.gift p{font-size:19px;line-height:1.55;margin-top:14px}
+.gift img{width:92%;margin:18px auto 0;mix-blend-mode:multiply}
+
+/* 8. תיבת המחיר */
+.price{background:var(--black);color:#fff;padding:50px 0 46px;text-align:center}
+.price h2{font-size:31px;font-weight:800}
+.price .was{font-size:23px;font-weight:700;color:var(--red);margin-top:10px}
+.price .was s{text-decoration-thickness:2px}
+.price .now{font-size:54px;font-weight:800;color:var(--accent);line-height:1.1;margin-top:2px}
+.price .what{font-size:20px;line-height:1.45;margin-top:12px}
+.price .per{font-size:21px;font-weight:800;margin-top:14px}
+.price .pain{font-size:20px;font-weight:700;color:var(--red);line-height:1.45;margin-top:22px}
+.price .life{font-size:20px;font-weight:700;line-height:1.45;margin-top:12px}
+.price .push{font-size:24px;font-weight:800;margin-top:20px}
+.price .lim{font-size:19px;font-weight:700;margin-top:8px}
+.price .forever{font-size:19px;margin-top:10px}
+.cd{display:flex;justify-content:center;gap:10px;margin:22px 0 4px;direction:rtl}
+.cd div{min-width:62px;background:#1d1d1d;border:1px solid #333;border-radius:4px;padding:8px 4px}
+.cd b{display:block;font-size:28px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}
+.cd small{display:block;font-size:13px;color:#ddd}
+.notes{background:#fff;color:var(--ink);padding:30px 0 34px;text-align:center}
+.notes p{font-size:16.5px;line-height:1.55;margin-top:8px}
+.notes .head{font-size:18px;font-weight:800}
+
+/* 9. למי זה מתאים */
+.fit ul{list-style:none;margin-top:18px}
+.fit li{font-size:19px;line-height:1.5;padding:9px 26px 9px 0;position:relative;text-align:right}
+.fit li:before{content:"";position:absolute;right:4px;top:19px;width:9px;height:9px;border-radius:50%;background:#111}
+.fit h3{font-size:24px;font-weight:800;text-align:center;margin-top:34px;line-height:1.3}
+.checks{margin:16px auto 0;max-width:420px}
+.checks p{display:flex;gap:10px;align-items:flex-start;font-size:19px;line-height:1.5;margin-top:10px;text-align:right}
+.checks svg{flex:0 0 24px;margin-top:3px}
+.small{font-size:16.5px !important;color:#4a423b}
+
+/* 11. ההיכרות - כמו בעמודים שלה */
+.about{background:var(--cream);padding:48px 0;text-align:center}
+.about .pre{font-size:21px;font-weight:700;color:var(--brown)}
+.about .ring{width:210px;height:210px;margin:20px auto 0;border-radius:50%;padding:6px;background:linear-gradient(135deg,#e2bb64,#b8862f)}
+.about .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--cream)}
+.about h2{font-size:34px;font-weight:800;margin-top:16px;color:#1b1714}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.stats div{background:#fff;border:1px solid #eadfcd;border-radius:16px;padding:16px 10px}
+.stats b{display:block;font-size:32px;font-weight:800;color:#c9973d;direction:ltr;line-height:1.1}
+.stats span{display:block;font-size:15.5px;color:#5a4636;margin-top:6px;line-height:1.35}
+.about h3{font-size:27px;font-weight:800;color:#b07a26;margin-top:34px;line-height:1.25}
+.about p{font-size:19px;line-height:1.65;margin-top:12px}
+.about p b{font-weight:800}
+.card{width:78%;max-width:320px;margin:26px auto 4px;background:#fff;padding:10px 10px 14px;border-radius:14px;box-shadow:0 10px 26px rgba(80,55,20,.15)}
+.card img{border-radius:8px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.card span{display:block;font-weight:800;color:#8a5a2b;margin-top:10px;font-size:17px}
+.about p.strong{font-weight:800;font-size:20px;margin-top:26px}
+
+/* 12. ואם ירדת עד למטה */
+.recap{padding:46px 0 30px}
+.recap h2{font-size:26px;font-weight:800;text-align:center;line-height:1.3}
+.recap ul{list-style:none;margin-top:20px;border:2px solid #111;border-radius:6px;padding:6px 16px}
+.recap li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid #e3e3e3;font-size:17.5px;line-height:1.4;text-align:right}
+.recap li:last-child{border-bottom:0}
+.recap li b{font-weight:800}
+.recap li span.v{white-space:nowrap;font-weight:700;color:#555}
+.recap .total{text-align:center;margin-top:18px;font-size:20px}
+.recap .total s{color:#c0392b}
+.recap .mine{text-align:center;font-size:24px;font-weight:800;margin-top:4px}
+.recap .mine b{font-size:34px}
+
+footer{background:#e6e3df;padding:24px 0 30px;text-align:center;font-size:15px;color:#3a332d}
+footer a{color:#3a332d}
+footer p{margin-top:6px}
+
+/* הגדלת צילום מסך בלחיצה */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:100;padding:18px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-height:92vh;max-width:100%;border-radius:10px}
+
+@media(min-width:760px){
+  .hero h1{font-size:40px}.hero .gold{font-size:33px}.hero .sub{font-size:22px}
+  .wrap{max-width:640px}
+}
+.ye-hide .ye{display:none !important}
+</style>
+
+<!-- Meta Pixel (כמו בדפי החבילה הקיימים) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','960288163443597');
+fbq('init','2158428955066972');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'באנדל הקינוחים המושלם',content_ids:['bundle-3-courses'],content_type:'product',value:157,currency:'ILS'});
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#111"/><path d="M7 12.5l3.2 3.2L17.5 8.5" fill="none" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="gift" viewBox="0 0 32 32"><rect x="4" y="13" width="24" height="16" rx="2" fill="#f2c14e"/><rect x="2.5" y="9" width="27" height="6" rx="1.5" fill="#111"/><rect x="14" y="9" width="4" height="20" fill="#111"/><path d="M16 9c-2-5-8-6-8-2.5S13 9 16 9zm0 0c2-5 8-6 8-2.5S19 9 16 9z" fill="none" stroke="#111" stroke-width="2"/></symbol>
+</svg>
+
+<div class="bar ye">מבצע סוף שנה - נגמר ב-31.12 בחצות <span class="clock" data-cd="bar"><span data-d>0</span><span class="lbl">&nbsp;ימים&nbsp;</span><span data-h>00</span>:<span data-m>00</span>:<span data-s>00</span></span></div>
+
+<!-- 1. פתיחה -->
+<section class="hero">
+  <div class="wrap">
+    <h1>מהיום את כבר לא מחפשת מתכונים באינטרנט - יותר מ-110 מתכונים מחכים לך כאן, ואף אחד מהם לא מסובך -</h1>
+    <p class="gold">גם בלי ניסיון במטבח,<br>ובלי להפוך את זה לפרויקט!</p>
+    <p class="sub">שלושת הקורסים שלי נקנו כבר יותר מ-250 פעמים בחודש האחרון.<br>40 מתכונים, ושיעורים מצולמים שלב אחרי שלב בצורה הכי פשוטה שיש.<br>עכשיו כולם בבאנדל אחד, עם ספר מתכונים במתנה.</p>
+    <img class="ig" src="img/ig-profile.webp" alt="העמוד של עדי עזרא באינסטגרם" width="1030" height="610">
+    <a class="btn buy" href="#">אני רוצה את באנדל הקינוחים המושלם</a>
+  </div>
+</section>
+
+<!-- 2. הודעות -->
+<section class="dark">
+  <div class="wrap">
+    <h2>הודעות מהבנות</h2>
+    <div class="proofs">
+      <img src="img/t2-mom.jpg" alt="הודעה של קונה על מגשי יום ההולדת" loading="lazy">
+      <img src="img/f2-wow.jpg" alt="הודעה של קונה על קינוחי הפירות" loading="lazy">
+    </div>
+    <p class="hint">צילומי מסך אמיתיים · לחיצה על תמונה מגדילה אותה</p>
+  </div>
+</section>
+
+<!-- 3. הוכחה -->
+<section class="photo">
+  <div class="wrap">
+    <p class="big">מאז נובמבר, מאות בנות כבר מכינות בבית את הקינוחים שלי.</p>
+    <p>יש מי שהגישה שני מגשים ביום הולדת, והורים לא האמינו לה כמה זמן זה לקח,</p>
+    <p>יש משפחה שחיסלה הכול רגע אחרי שהמצלמה ירדה,</p>
+    <p>ויש מי שכבר בקורס השלישי שלה.</p>
+    <p class="big" style="margin-top:26px">וזה לא קסם. צילמתי לך את הקינוחים במטבח שלי, שלב אחרי שלב, כדי שתוכלי לעשות בדיוק אותו דבר.</p>
+    <p>הנה עוד כמה מההודעות שמגיעות אליי:</p>
+    <div class="proofs">
+      <img src="img/s-rolls.jpg" alt="הודעה של קונה על המגולגלות" loading="lazy">
+      <img src="img/t1-host.jpg" alt="הודעה של קונה על מגש האירוח" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 4. הכאב והדרך האחרת -->
+<section class="white">
+  <div class="wrap">
+    <h2>עכשיו תורך להוציא את הקינוחים האלה מהמטבח&nbsp;שלך.</h2>
+    <p>כל מה שצריך כדי שיהיה לך מתוק בבית - סוף סוף במקום אחד.</p>
+    <p class="b">הקורסים שלי וספר המתכונים, בבאנדל אחד שכולל הכול!</p>
+    <p class="b">לא צריך ציוד מקצועי, ולא צריך ניסיון במטבח.</p>
+    <p>אם נמאס לך לפתוח מתכון ולגלות אינסוף שלבים, להשקיע ערב שלם ולקבל משהו שלא דומה בכלל לתמונה, או לחזור כל פעם לעוגה מהסופר כי אין כוח - זה בדיוק בשבילך!</p>
+    <p style="margin-top:26px">אני כאן כדי להראות לך דרך אחרת.</p>
+    <p class="b">קינוחים שבניתי מחדש לפי כלל אחד ברור - להוריד כל מה שלא באמת צריך,</p>
+    <p class="u" style="text-decoration-thickness:1px">שמתאימים לכל רגע: ערב רגיל, שישי עם המשפחה או יום הולדת,</p>
+    <p>ושנראים כמו קינוחים שהזמנת, גם כשהם יצאו מהמטבח שלך.</p>
+  </div>
+</section>
+
+<!-- 5. מה תלמדי -->
+<section class="white" style="padding-top:8px">
+  <div class="wrap">
+    <h2 class="u">מה בדיוק תלמדי בבאנדל?</h2>
+    <p class="b" style="font-size:21px">איך להפוך קינוח שנראה מסובך לקינוח שאת באמת מכינה!</p>
+    <p>בכל אחד מהקורסים לקחתי קינוחים שכולן רוצות, ומצאתי את הדרך הכי פשוטה להגיע אליהם. אני מכינה את הקינוחים מול המצלמה, שלב אחרי שלב, ואת פשוט עושה איתי.</p>
+    <p class="b">בבאנדל את לומדת הכול - מקינוחי פירות עם ליבה שנחשפת בחיתוך, דרך מגש שלם לכל אירוח, ועד קראמבל, חיתוכיות ומגולגלות.</p>
+    <p>וכולם נראים הרבה יותר מסובכים ממה שהם באמת.</p>
+  </div>
+</section>
+
+<!-- 6. מה כולל -->
+<section class="inc">
+  <div class="wrap">
+    <h2>מה כולל הבאנדל?</h2>
+
+    <div class="item">
+      <h3>1. קינוחי פירות:</h3>
+      <p>הקינוחים הוויראליים שראית בפיד - פרי מצופה בשוקולד, שחותכים באמצע ורואים את הליבה.</p>
+      <p>7 קינוחים: מנגו, מגנום פטל, לימון, אפרסק, בננה עם חמאת בוטנים ושוקולד, פיסטוק עם שוקולד לבן, ופקאן קרמל - בלי ג'לטין ובלי תבנית בצורת פרי.</p>
+      <p>בפנים הכנתי לך מדריך שמראה איך להכין אותם עם כל פרי שאת אוהבת.</p>
+      <img src="img/mk-fruit.webp" alt="קורס קינוחי פירות" loading="lazy" width="720" height="371">
+      <p class="val">שווי הקורס: 250 ₪</p>
+    </div>
+
+    <div class="item">
+      <h3>2. מגש של מיליון דולר:</h3>
+      <p>4 מגשים, אחד לכל אירוח: שישי בערב, בראנץ' בשבת, יום הולדת ואירוח עם חברים.</p>
+      <p>בכל מגש 5 מנות שנראות כאילו הזמנת אותן, עם רשימת קניות וסדר הכנה - כדי שתדעי בדיוק מה קונים ומה מכינים קודם.</p>
+      <p>יש בו גם מגש פרווה שלם, בשביל הסוף של ארוחה בשרית.</p>
+      <img src="img/mk-tray.webp" alt="קורס מגש של מיליון דולר" loading="lazy" width="720" height="371">
+      <p class="val">שווי הקורס: 250 ₪</p>
+    </div>
+
+    <div class="item">
+      <h3>3. שחיתות בפשטות:</h3>
+      <p>13 קינוחים מושחתים: קראמבל קוקיז עם ליבה נמסה, חיתוכיות ממכרות, מגולגלות נימוחות ושתי עוגות מוס.</p>
+      <p>כל קינוח לוקח 15 עד 30 דקות עבודה, ומאותו בסיס יוצאים כמה טעמים.</p>
+      <p>בפנים גם חוברת מתכונים ורשימת קניות לכל פרק.</p>
+      <img src="img/mk-shchitut.webp" alt="קורס שחיתות בפשטות" loading="lazy" width="720" height="371">
+      <p class="val">שווי הקורס: 250 ₪</p>
+    </div>
+
+    <div class="proofs" style="margin-top:34px">
+      <img src="img/s-mm.jpg" alt="הודעה של קונה על הקראמבל" loading="lazy">
+      <img src="img/f3-long.jpg" alt="הודעה של קונה על קורס הפירות" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 7. מתנה -->
+<section class="gift">
+  <div class="wrap">
+    <h3>ועוד - מתנה מיוחדת למצטרפות במבצע סוף השנה:</h3>
+    <div class="giftline"><svg width="30" height="30"><use href="#gift"/></svg><h3><span class="u">ספר המתכונים "המזווה המתוק של עדי" בשווי 129 ₪!</span></h3></div>
+    <p>ספר מתכונים דיגיטלי עם יותר מ-70 קינוחים, מסודרים במקום אחד - פותחים בטלפון, בוחרים לפי מה שמתחשק, ומכינים.</p>
+    <p>במבצע הזה הוא מגיע אלייך במתנה, בנוסף לשלושת הקורסים.</p>
+    <img src="img/mk-book.webp" alt="ספר המתכונים המזווה המתוק של עדי" loading="lazy" width="720" height="503">
+  </div>
+</section>
+
+<!-- 8. המחיר -->
+<section class="price" id="price">
+  <div class="wrap">
+    <h2>מחיר סוף שנה</h2>
+    <p class="was">במקום <s>879 ₪</s></p>
+    <p class="now">רק 157 ₪</p>
+    <p class="what">עבור 3 קורסים מלאים עם 40 מתכונים ושיעורים מצולמים, וספר מתכונים עם יותר מ-70 קינוחים - יותר מ-110 מתכונים במקום אחד.</p>
+    <p class="per">זה אומר שכל קורס יוצא לך כ-52 ₪, והמזווה המתוק מגיע אלייך במתנה.</p>
+    <p class="pain">כל מתכון מהאינטרנט שלא יוצא כמו בריל עולה לך ערב שלם, ומצרכים שהולכים לפח.</p>
+    <p class="life">כאן הקינוחים מחכים לך מצולמים שלב אחרי שלב, עם קובץ מתכון לכל אחד, חוברות להדפסה ורשימות קניות - לערב רגיל, לשישי, ליום הולדת ולאירוח.</p>
+    <p class="push">זה הזמן לעשות את השינוי!</p>
+    <p class="lim ye">שימי לב: המבצע בתוקף עד 31.12 בחצות,<br>וב-1.1 המחיר עולה.</p>
+    <div class="cd ye" data-cd="box">
+      <div><b data-d>0</b><small>ימים</small></div>
+      <div><b data-h>00</b><small>שעות</small></div>
+      <div><b data-m>00</b><small>דקות</small></div>
+      <div><b data-s>00</b><small>שניות</small></div>
+    </div>
+    <p class="forever">ברגע שקנית - כל הקורסים שלך, בלי הגבלת זמן!</p>
+    <a class="btn buy" href="#">אני רוצה את באנדל הקינוחים המושלם</a>
+  </div>
+</section>
+<section class="notes">
+  <div class="wrap">
+    <p class="head">שימי לב:</p>
+    <p>* מיד אחרי התשלום מגיע אלייך מייל אחד, עם כניסה למקום אחד שבו מחכים לך שלושת הקורסים וספר המתכונים.</p>
+    <p>* צופים מהטלפון, מהמחשב או מהטאבלט, בקצב שלך, וחוזרים לכל קינוח כמה פעמים שבא לך.</p>
+    <p>* תשלום אחד, בלי מנוי. התשלום מאובטח, באשראי או בביט, ופרטי האשראי לא מגיעים אליי.</p>
+    <a class="btn buy" href="#">אני רוצה את באנדל הקינוחים המושלם</a>
+  </div>
+</section>
+
+<!-- 9. למי זה מתאים -->
+<section class="white fit" style="background:var(--gray)">
+  <div class="wrap">
+    <h2>למי זה מתאים?</h2>
+    <ul>
+      <li>למי שבא לה משהו מתוק בבית, ולא בא לה לעמוד שעות במטבח</li>
+      <li>למי שמארחת או מוזמנת, ורוצה מגש על השולחן ולא עוגה מהסופר</li>
+      <li>לאמא שרוצה להכין משהו מיוחד ליום הולדת</li>
+      <li>למי שראתה את הקינוחים הוויראליים, ובא לה סוף סוף להכין אחד בעצמה</li>
+      <li>ולמי שאין לה ניסיון במטבח בכלל - אני מראה לך כל שלב</li>
+    </ul>
+    <h3 class="u">הבאנדל הזה ילמד אותך:</h3>
+    <div class="checks">
+      <p><svg width="24" height="24"><use href="#chk"/></svg><span><b>להכין קינוח פירות</b> כשבא לך משהו קליל</span></p>
+      <p><svg width="24" height="24"><use href="#chk"/></svg><span><b>להוציא מגש שלם</b> לכל אירוח</span></p>
+      <p><svg width="24" height="24"><use href="#chk"/></svg><span><b>לפנק במשהו מושחת</b> ב-15 עד 30 דקות עבודה</span></p>
+    </div>
+    <p class="small">* שימי לב - אחרי הרכישה מגיע אלייך מייל עם הכניסה, ושם מחכים לך כל הקורסים לפי הסדר, וספר המתכונים.</p>
+    <a class="btn buy" href="#">אני רוצה את באנדל הקינוחים המושלם</a>
+  </div>
+</section>
+
+<!-- 10. עוד הודעות -->
+<section class="dark">
+  <div class="wrap">
+    <h2>חלק ממה שהבנות כותבות&nbsp;לי</h2>
+    <div class="proofs">
+      <img src="img/s-amsterdam.jpg" alt="הודעה של קונה על קראמבל אמסטרדם" loading="lazy">
+      <img src="img/t3-praise.jpg" alt="הודעה של קונה על קורס המגשים" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 11. ההיכרות - כמו בעמודים שלה -->
+<section class="about">
+  <div class="wrap">
+    <p class="pre">ואם אנחנו עדיין לא מכירות…</p>
+    <div class="ring"><img src="img/adi-blue.webp" alt="עדי עזרא" loading="lazy"></div>
+    <h2>נעים מאוד, אני עדי.</h2>
+    <div class="stats">
+      <div><b>+10,000</b><span>בנות עוקבות אחרי המטבח שלי באינסטגרם</span></div>
+      <div><b>+300</b><span>קורסים נקנו ממני מאז נובמבר</span></div>
+    </div>
+    <h3>אבל זה לא התחיל ככה…</h3>
+    <p>פעם מכרתי קינוחים מהבית.<br>ומי שמכרה פעם מארז יודעת,<br>שמאחורי כל קופסה יפה יש <b>שעות של עבודה</b> - לעמוד, לאפות, לסדר, ולהתחיל הכול מחדש בהזמנה הבאה.</p>
+    <p>והבנתי שאני לא רוצה עסק כזה.</p>
+    <h3>אז התחלתי לעשות בדיוק את ההפך.</h3>
+    <p>לקחתי את הקינוחים שנראים הכי מסובכים ומרשימים,<br>ושאלתי את עצמי: <b>מה פה באמת חייבים? ומה אפשר פשוט להוריד?</b></p>
+    <p>וכל פעם מחדש יצא לי קינוח שנראה מסובך - <b>ובפועל היה פשוט להכנה.</b></p>
+    <div class="card"><img src="img/adi-kitchen.jpg" alt="עדי מצלמת במטבח" loading="lazy"><span>מאחורי הקלעים במטבח שלי</span></div>
+    <p>כשהתחלתי להעלות את הקינוחים לאינסטגרם, ההודעות התחילו להגיע - מנשים שאוהבות להכין בבית, ופשוט אין להן שעות לעמוד במטבח.</p>
+    <p>אז בניתי שלושה קורסים, לשלושה רגעים: <b>כשבא לך משהו קליל, כשמגיעים אורחים, וכשבא לך באמת לפנק.</b></p>
+    <p class="strong">המטבח שלי לא גדול, ואין בו ציוד מקצועי, וכל הקינוחים בקורסים יצאו ממנו. ואם הם יצאו מהמטבח שלי, ומהמטבחים של הבנות שראית כאן - הם יכולים לצאת גם מהמטבח שלך.</p>
+    <div class="proofs" style="margin-top:28px">
+      <img src="img/f4-thanks.jpg" alt="הודעת תודה של קונה" loading="lazy">
+      <img src="img/t4-easy.jpg" alt="הודעה של קונה על הקלות" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 12. ואם ירדת עד למטה -->
+<section class="recap">
+  <div class="wrap">
+    <h2>ואם את כמוני, וירדת ישר עד למטה - הנה מה שאת מקבלת:</h2>
+    <ul>
+      <li><span><b>קינוחי פירות</b> - 7 קינוחים ויראליים, שיעור מצולם לכל אחד, והמדריך לכל פרי</span><span class="v">250 ₪</span></li>
+      <li><span><b>מגש של מיליון דולר</b> - 4 מגשים לכל אירוח, 20 מנות</span><span class="v">250 ₪</span></li>
+      <li><span><b>שחיתות בפשטות</b> - 13 קינוחים מושחתים, 15 עד 30 דקות עבודה לכל אחד</span><span class="v">250 ₪</span></li>
+      <li><span><b>במתנה: המזווה המתוק של עדי</b> - ספר מתכונים עם יותר מ-70 קינוחים</span><span class="v">129 ₪</span></li>
+      <li><span><b>גישה לכל הקורסים בלי הגבלת זמן</b>, מהטלפון או מהמחשב</span><span class="v"></span></li>
+    </ul>
+    <p class="total">שווי כולל: <s>879 ₪</s></p>
+    <p class="mine"><span class="ye">המחיר שלך עד 31.12 בחצות: </span><b>157 ₪</b></p>
+    <a class="btn buy" href="#">אני רוצה את באנדל הקינוחים המושלם</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© עדי עזרא · כל הזכויות שמורות</p>
+    <p><a href="https://12adiezra-arch.github.io/adi-landing-assets/terms-bundle3/" target="_blank" rel="noopener">תקנון</a> · <a href="https://ig.me/m/adiiiezra" target="_blank" rel="noopener">יש לך שאלה? תכתבי לי באינסטגרם</a></p>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+(function(){
+  var CHECKOUT='https://secure.cardcom.solutions/EA/EA5/1YY3EqDcCkeF5CmdEDw5wA/PaymentSP'; // קארדקום דף 18 - 3 קורסים 157 + ספר במתנה
+  var END=new Date('2026-12-31T23:59:59+02:00').getTime(); // סוף מבצע סוף השנה (שעון ישראל)
+
+  // כל הכפתורים - ישר לדף התשלום, כמו אצל גפן
+  document.querySelectorAll('a.buy').forEach(function(a){
+    a.href=CHECKOUT;
+    a.addEventListener('click',function(){
+      try{fbq('track','InitiateCheckout',{content_name:'באנדל הקינוחים המושלם',content_ids:['bundle-3-courses'],content_type:'product',value:157,currency:'ILS',num_items:1});}catch(e){}
+    });
+  });
+
+  // ספירה לאחור + הסתרת שכבת סוף השנה אחרי 31.12 בחצות
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){
+    var left=END-Date.now();
+    if(left<=0){document.documentElement.classList.add('ye-hide');return false}
+    var s=Math.floor(left/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+    document.querySelectorAll('[data-cd]').forEach(function(el){
+      el.querySelector('[data-d]').textContent=d;
+      el.querySelector('[data-h]').textContent=pad(h);
+      el.querySelector('[data-m]').textContent=pad(m);
+      el.querySelector('[data-s]').textContent=pad(sec);
+    });
+    return true;
+  }
+  if(tick()){var t=setInterval(function(){if(!tick())clearInterval(t)},1000)}
+
+  // הגדלת צילום מסך בלחיצה (בלי החלקה)
+  var lb=document.getElementById('lb'), lbi=lb.querySelector('img');
+  document.querySelectorAll('.proofs img').forEach(function(im){
+    im.addEventListener('click',function(){lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on')});
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on')});
+})();
+</script>
+</body>
+</html>
