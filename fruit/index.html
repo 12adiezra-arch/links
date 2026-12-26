@@ -881,7 +881,7 @@ if(err)err.remove();if(sent)return;sent=true;btn.classList.add('busy');btn.textC
 if(window.fbq)fbq('track','InitiateCheckout',{content_name:'קינוחי פירות',content_ids:['fruit-course'],content_type:'product',value:57,currency:'ILS',num_items:1});
 var i=rmInput(),b=rmButton();
 if(ck.checked&&i&&b){i.value=v;['input','keyup','change'].forEach(function(t){i.dispatchEvent(new Event(t,{bubbles:true}))});var f=document.createElement('iframe'),gone=false,armed=false,leave=function(){if(!gone){gone=true;location.href=PAY}};f.name='rm-send';f.title='';f.addEventListener('load',function(){if(armed)setTimeout(leave,250)});hold.appendChild(f);
-if(i.form)i.form.target='rm-send';setTimeout(function(){armed=true;b.click()},60);setTimeout(leave,5000)}
+if(i.form)i.form.target='rm-send';setTimeout(function(){armed=true;b.click()},60);setTimeout(leave,3500)}
 else setTimeout(function(){location.href=PAY},300)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.btn2.pay');if(b){e.preventDefault();go(b)}});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches&&e.target.matches('input[type="email"]')&&!hold.contains(e.target)){e.preventDefault();go(e.target.parentNode.querySelector('.btn2.pay'))}});
