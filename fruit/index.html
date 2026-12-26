@@ -871,14 +871,17 @@ addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
 /* המייל לפני התשלום: סימנה אישור דיוור -> המייל נרשם ברב מסר ומשם לקארדקום 12. לא סימנה, או שהטופס לא נטען -> ישר לקארדקום. */
 (function(){var PAY='https://secure.cardcom.solutions/EA/EA5/oYNAh5ToUUKCFtfjhy4vOA/PaymentSP',FORM='https://form2.ravpage.co.il/a1555ca56574ee1ed70ad6f4434c22d66B2FF112',OK=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,hold=document.getElementById('rm-hold'),sent=false;
 if(FORM)addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src=FORM;s.charset='UTF-8';hold.appendChild(s)},1500)});
-function rmInput(){return hold.querySelector('input[type="text"],input[type="email"]')}
-function rmButton(){return hold.querySelector('.submitButton')||hold.querySelector('button,[type="submit"]')}
+/* רב מסר שמים כמה כפתורים בטופס - השולח האמיתי הוא button האחרון. השליחה הולכת ל-iframe נסתר, כדי שמסך "אשרו שאתם לא בוטים" לא יעצור קונה לפני התשלום */
+function last(q){return [].slice.call(hold.querySelectorAll(q)).pop()}
+function rmInput(){return last('input[type="text"],input[type="email"]')}
+function rmButton(){return last('button.submitButton,button[type="submit"]')}
 function go(btn){var box=btn.parentNode,inp=box.querySelector('input[type="email"]'),ck=box.querySelector('input[type="checkbox"]'),v=(inp.value||'').trim(),err=box.querySelector('.mailerr');
 if(!OK.test(v)){if(!err){err=document.createElement('p');err.className='mailerr';err.setAttribute('role','alert');err.textContent='צריך לכתוב כאן כתובת מייל מלאה.';inp.insertAdjacentElement('afterend',err)}inp.focus();return}
 if(err)err.remove();if(sent)return;sent=true;btn.classList.add('busy');btn.textContent='מעבירה לדף התשלום...';
 if(window.fbq)fbq('track','InitiateCheckout',{content_name:'קינוחי פירות',content_ids:['fruit-course'],content_type:'product',value:57,currency:'ILS',num_items:1});
 var i=rmInput(),b=rmButton();
-if(ck.checked&&i&&b){i.value=v;['input','keyup','change'].forEach(function(t){i.dispatchEvent(new Event(t,{bubbles:true}))});b.click();setTimeout(function(){location.href=PAY},8000)}
+if(ck.checked&&i&&b){i.value=v;['input','keyup','change'].forEach(function(t){i.dispatchEvent(new Event(t,{bubbles:true}))});var f=document.createElement('iframe'),gone=false,armed=false,leave=function(){if(!gone){gone=true;location.href=PAY}};f.name='rm-send';f.title='';f.addEventListener('load',function(){if(armed)setTimeout(leave,250)});hold.appendChild(f);
+if(i.form)i.form.target='rm-send';setTimeout(function(){armed=true;b.click()},60);setTimeout(leave,5000)}
 else setTimeout(function(){location.href=PAY},300)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.btn2.pay');if(b){e.preventDefault();go(b)}});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches&&e.target.matches('input[type="email"]')&&!hold.contains(e.target)){e.preventDefault();go(e.target.parentNode.querySelector('.btn2.pay'))}});
