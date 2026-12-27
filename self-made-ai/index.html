@@ -661,6 +661,7 @@ section{position:relative;overflow:hidden}
   p,li span,summary{text-wrap:pretty}
   .lie,.lie *,.verdict,.verdict *,.dark p[class],.reveal p,.reveal .chip,.turn p[class],.lies p,.bonuses .wrap>p,.ben span,.vs-card p{text-wrap:balance}
 }
+.rm-hold{position:absolute;left:0;top:0;width:300px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 </style>
 <meta property="og:title" content="SELF MADE AI · עדי עזרא">
 <meta property="og:type" content="website">
@@ -1069,8 +1070,12 @@ fbq('track','ViewContent',{content_name:'SELF MADE AI',content_ids:['self-made-a
       <p class="pr-yours rv">המחיר שלך הוא רק:</p>
       <div class="pr-big rv"><b data-count="597">597</b><small>₪</small></div>
       <p class="pr-pay rv">או 3 תשלומים קלילים של 199 ₪</p>
-      <p class="pr-now rv"><b>אז עכשיו…</b>תלחצי על הכפתור למטה,<br>תעברי לעמוד תשלום מאובטח, תמלאי פרטים ותאשרי - ומשם העמוד שלך מתחיל להפוך לעסק.</p>
-      <form class="pr-form rv" action="https://secure.cardcom.solutions/EA/EA5/3pq60MGyU6CRpsmFtemFA/PaymentSP" method="get" onsubmit="try{fbq('track','InitiateCheckout',{content_name:'SELF MADE AI',content_ids:['self-made-ai'],content_type:'product',value:597,currency:'ILS',num_items:1})}catch(e){}location.href=this.action;return false">
+      <p class="pr-now rv"><b>אז עכשיו…</b>תשאירי למטה את כתובת המייל,<br>משם תעברי לעמוד תשלום מאובטח, תמלאי פרטים ותאשרי - ומשם העמוד שלך מתחיל להפוך לעסק.</p>
+      <form class="pr-form rv" action="https://secure.cardcom.solutions/EA/EA5/3pq60MGyU6CRpsmFtemFA/PaymentSP" method="get" onsubmit="return smGo(this)">
+        <h3>לאיזה מייל לשלוח את <bdi class="nb">SELF MADE AI</bdi>?</h3>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l6 6 6-6M6 12l6 6 6-6"/></svg>
+        <input type="email" required placeholder="המייל שלך" aria-label="המייל שלך">
+        <label class="consent"><input type="checkbox" required><span>אני מאשרת לקבל מעדי עזרא מיילים שיווקיים. אפשר לבטל בכל רגע, בלחיצה על הקישור שבתחתית כל מייל.</span></label>
         <button class="btn" type="submit">עדי, אני בפנים!<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
               <div class="cards" aria-label="אפשר לשלם בכרטיסי אשראי"><img class="sq" src="img/cards/diners.png" alt="דיינרס"><img src="img/cards/cal.png" alt="כאל"><img class="sq" src="img/cards/isracard.png" alt="ישראכרט"><img class="sq" src="img/cards/amex.png" alt="אמריקן אקספרס"><img src="img/cards/mastercard.png" alt="מאסטרקארד"><img src="img/cards/visa.png" alt="ויזה"></div>
         <div class="cards wallets" aria-label="אפשר לשלם גם בביט, Apple Pay ו-Google Pay"><img src="img/cards/bit.svg" alt="ביט"><img src="img/cards/applepay.svg" alt="Apple Pay"><img src="img/cards/googlepay.svg" alt="Google Pay"></div>
@@ -1079,8 +1084,8 @@ fbq('track','ViewContent',{content_name:'SELF MADE AI',content_ids:['self-made-a
     <div class="pr-how rv">
       <h3>ככה זה עובד:</h3>
       <ol>
-        <li><span class="n">1</span><span>את לוחצת על הכפתור "עדי, אני בפנים!".</span></li>
-        <li><span class="n">2</span><span>את עוברת לדף תשלום מאובטח וממלאת שם את הפרטים.</span></li>
+        <li><span class="n">1</span><span>את מכניסה את המייל שלך בטופס.</span></li>
+        <li><span class="n">2</span><span>את עוברת לדף תשלום מאובטח.</span></li>
         <li><span class="n">3</span><span>מיד אחרי התשלום מגיע אלייך מייל עם הגישה לתוכנית.</span></li>
         <li><span class="n">4</span><span>את מתחילה בשיעור הראשון, וקובעת איתי את שיחת הפתיחה.</span></li>
       </ol>
@@ -1197,7 +1202,11 @@ fbq('track','ViewContent',{content_name:'SELF MADE AI',content_ids:['self-made-a
       <p class="rc-sc">10 מקומות בלבד, ואז ההרשמה נסגרת.</p>
     </div>
     
-    <form class="pr-form rv recap-form" action="https://secure.cardcom.solutions/EA/EA5/3pq60MGyU6CRpsmFtemFA/PaymentSP" method="get" onsubmit="try{fbq('track','InitiateCheckout',{content_name:'SELF MADE AI',content_ids:['self-made-ai'],content_type:'product',value:597,currency:'ILS',num_items:1})}catch(e){}location.href=this.action;return false">
+    <form class="pr-form rv recap-form" action="https://secure.cardcom.solutions/EA/EA5/3pq60MGyU6CRpsmFtemFA/PaymentSP" method="get" onsubmit="return smGo(this)">
+      <h3>לאיזה מייל לשלוח את <bdi class="nb">SELF MADE AI</bdi>?</h3>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l6 6 6-6M6 12l6 6 6-6"/></svg>
+      <input type="email" required placeholder="המייל שלך" aria-label="המייל שלך">
+      <label class="consent"><input type="checkbox" required><span>אני מאשרת לקבל מעדי עזרא מיילים שיווקיים. אפשר לבטל בכל רגע, בלחיצה על הקישור שבתחתית כל מייל.</span></label>
       <button class="btn" type="submit">עדי, אני בפנים!<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
             <div class="cards" aria-label="אפשר לשלם בכרטיסי אשראי"><img class="sq" src="img/cards/diners.png" alt="דיינרס"><img src="img/cards/cal.png" alt="כאל"><img class="sq" src="img/cards/isracard.png" alt="ישראכרט"><img class="sq" src="img/cards/amex.png" alt="אמריקן אקספרס"><img src="img/cards/mastercard.png" alt="מאסטרקארד"><img src="img/cards/visa.png" alt="ויזה"></div>
       <div class="cards wallets" aria-label="אפשר לשלם גם בביט, Apple Pay ו-Google Pay"><img src="img/cards/bit.svg" alt="ביט"><img src="img/cards/applepay.svg" alt="Apple Pay"><img src="img/cards/googlepay.svg" alt="Google Pay"></div>
@@ -1256,6 +1265,26 @@ addEventListener('scroll',()=>{const h=document.documentElement;pr.style.transfo
   const up=()=>{const vh=innerHeight,passed=first.getBoundingClientRect().bottom<0;
     f.classList.toggle('show',passed&&!hide.some(e=>{const r=e.getBoundingClientRect();return r.top<vh&&r.bottom>0}))};
   addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()})();
+</script>
+<div class="rm-hold" id="rm-hold" aria-hidden="true"></div>
+<script>
+/* המייל נשמר ברב מסר (רשימה: הגיעו לתשלום ולא קנו - SELF MADE AI) ואז מעבר לתשלום. מי שקונה יוצאת מהרשימה אוטומטית. אם רב מסר לא עונה - עוברים לתשלום בכל מקרה. */
+(function(){var PAY='https://secure.cardcom.solutions/EA/EA5/3pq60MGyU6CRpsmFtemFA/PaymentSP',FORM='https://form2.ravpage.co.il/e343af2629e3ab4203cd1868962c5cac6B31341F',OK=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,hold=document.getElementById('rm-hold'),sent=false;
+addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src=FORM;s.charset='UTF-8';hold.appendChild(s)},1500)});
+function last(q){return [].slice.call(hold.querySelectorAll(q)).pop()}
+window.smGo=function(form){var inp=form.querySelector('input[type="email"]'),btn=form.querySelector('.btn'),v=(inp.value||'').trim();
+if(!OK.test(v)){inp.setCustomValidity('צריך לכתוב כאן כתובת מייל מלאה');inp.reportValidity();inp.addEventListener('input',function(){inp.setCustomValidity('')},{once:true});return false}
+if(sent)return false;sent=true;btn.textContent='מעבירה לדף התשלום...';btn.style.pointerEvents='none';
+try{fbq('track','InitiateCheckout',{content_name:'SELF MADE AI',content_ids:['self-made-ai'],content_type:'product',value:597,currency:'ILS',num_items:1})}catch(e){}
+var gone=false,armed=false,leave=function(){if(!gone){gone=true;location.href=PAY}};
+var i=last('input[type="text"],input[type="email"]'),b=last('button.submitButton,button[type="submit"]');
+if(i&&b){i.value=v;['input','keyup','change'].forEach(function(t){i.dispatchEvent(new Event(t,{bubbles:true}))});
+var f=document.createElement('iframe');f.name='rm-send';f.title='';f.addEventListener('load',function(){if(armed)setTimeout(leave,250)});hold.appendChild(f);
+if(i.form)i.form.target='rm-send';setTimeout(function(){armed=true;b.click()},60);setTimeout(leave,4000)}
+else setTimeout(leave,300);
+return false};
+addEventListener('pageshow',function(e){if(e.persisted&&sent)location.reload()});
+})();
 </script>
 </body>
 </html>
