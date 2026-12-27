@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SELF MADE AI · עדי עזרא</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#160810;      
+  --night:#0C0408;    
+  --wine:#24091A;     
+  --plum:#410D30;     
+  --fuchsia:#D61C83;  
+  --neon:#FF43B5;     
+  --glow:#FFA9DF;     
+  --pearl:#FFF5FA;    
+  --blush:#FBE6F1;
+  --muted:#C9A9BC;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:"Noto Sans Hebrew",Arial,sans-serif;background:var(--ink);color:var(--pearl);font-size:max(16px,calc(21px*var(--k)));line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+b,strong{font-weight:800}
+.nb{white-space:nowrap}
+
+
+.progress{position:fixed;top:0;right:0;left:0;height:3px;z-index:90;transform-origin:right;transform:scaleX(0);background:linear-gradient(270deg,var(--glow),var(--neon),var(--fuchsia));box-shadow:0 0 calc(12px*var(--k)) var(--neon)}
+.topbar{position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:center;gap:calc(14px*var(--k));height:calc(44px*var(--k));background:rgba(12,4,8,.78);backdrop-filter:blur(calc(12px*var(--k)));-webkit-backdrop-filter:blur(calc(12px*var(--k)));border-bottom:1px solid rgba(255,67,181,.18);font-size:max(13px,calc(15px*var(--k)));font-weight:700;letter-spacing:.01em;color:var(--glow);text-decoration:none}
+.topbar .lat{font-weight:900;letter-spacing:.18em;color:#fff;font-size:max(13px,calc(13px*var(--k)))}
+.topbar .dot{width:calc(4px*var(--k));height:calc(4px*var(--k));border-radius:50%;background:var(--neon);box-shadow:0 0 calc(8px*var(--k)) var(--neon)}
+.chev{display:inline-flex;gap:1px}
+.chev svg{width:calc(14px*var(--k));height:calc(14px*var(--k));stroke:var(--neon);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:chev 1.4s var(--ease) infinite}
+.chev svg:nth-child(2){animation-delay:.15s}
+@keyframes chev{0%,100%{transform:translateY(-2px);opacity:.35}50%{transform:translateY(2px);opacity:1}}
+
+
+.rv{opacity:0;transform:translateY(calc(38px*var(--k)));transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.w{display:inline-block;opacity:0;transform:translateY(.6em) rotate(-4deg);transition:opacity .5s ease,transform .7s cubic-bezier(.3,1.5,.5,1)}
+.in .w,.w.in{opacity:1;transform:none}
+.marker{background-image:linear-gradient(transparent 6%,var(--mk) 6%,var(--mk) 98%,transparent 98%);border-radius:3px;background-repeat:no-repeat;background-position:right bottom;background-size:0% 100%;transition:background-size 1s ease-in-out .25s;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.marker.in{background-size:100% 100%}
+.marker.full{background-image:linear-gradient(transparent 6%,var(--mk) 6%,var(--mk) 98%,transparent 98%);padding:0 .14em;border-radius:3px}
+
+
+section{position:relative;overflow:hidden}
+.wrap{position:relative;z-index:2;width:min(100% - calc(40px*var(--k)),calc(760px*var(--k)));margin-inline:auto}
+.center{text-align:center}
+.sheet{border-radius:calc(40px*var(--k)) calc(40px*var(--k)) 0 0;margin-top:calc(-40px*var(--k));z-index:3;box-shadow:0 calc(-24px*var(--k)) calc(50px*var(--k)) rgba(0,0,0,.35)}
+
+
+.hero{background:radial-gradient(120% 70% at 50% 0%,#3a0b2b 0%,var(--ink) 55%,var(--night) 100%);padding:calc(56px*var(--k)) 0 0;text-align:center}
+.sky{position:absolute;inset:0;pointer-events:none;z-index:0}
+.sky .orb{position:absolute;border-radius:50%;filter:blur(calc(70px*var(--k)));opacity:.55}
+.sky .o1{width:calc(520px*var(--k));height:calc(520px*var(--k));top:calc(-180px*var(--k));left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(214,28,131,.55),transparent 65%);animation:breathe 7s ease-in-out infinite}
+.sky .o2{width:calc(300px*var(--k));height:calc(300px*var(--k));top:38%;right:calc(-120px*var(--k));background:radial-gradient(circle,rgba(255,67,181,.35),transparent 65%)}
+.sky .o3{width:calc(300px*var(--k));height:calc(300px*var(--k));top:55%;left:calc(-140px*var(--k));background:radial-gradient(circle,rgba(255,169,223,.22),transparent 65%)}
+@keyframes breathe{0%,100%{opacity:.45;transform:translateX(-50%) scale(1)}50%{opacity:.7;transform:translateX(-50%) scale(1.08)}}
+
+.skyline{position:absolute;left:0;right:0;top:30%;height:calc(220px*var(--k));opacity:.22;background:
+ linear-gradient(to top,var(--ink),transparent 70%),
+ repeating-linear-gradient(90deg,transparent 0 calc(22px*var(--k)),rgba(255,67,181,.25) calc(22px*var(--k)) calc(23px*var(--k)),transparent calc(23px*var(--k)) calc(58px*var(--k)));
+ -webkit-mask:linear-gradient(to right,#000 0 18%,transparent 34% 66%,#000 82%);mask:linear-gradient(to right,#000 0 18%,transparent 34% 66%,#000 82%)}
+
+.floor{position:absolute;left:-50%;right:-50%;bottom:0;height:46%;perspective:calc(420px*var(--k));z-index:0;pointer-events:none}
+.floor i{position:absolute;inset:0;transform:rotateX(68deg);transform-origin:bottom;background:
+ linear-gradient(rgba(255,67,181,.55) 1.5px,transparent 1.5px) 0 0/100% calc(64px*var(--k)),
+ linear-gradient(90deg,rgba(255,67,181,.45) 1.5px,transparent 1.5px) 0 0/calc(64px*var(--k)) 100%;
+ -webkit-mask:linear-gradient(to top,#000 10%,transparent 85%);mask:linear-gradient(to top,#000 10%,transparent 85%);animation:floor 3.2s linear infinite}
+@keyframes floor{to{background-position:0 calc(64px*var(--k)),0 0}}
+.horizon{position:absolute;left:0;right:0;bottom:46%;height:2px;background:linear-gradient(90deg,transparent,var(--neon),transparent);box-shadow:0 0 calc(30px*var(--k)) calc(8px*var(--k)) rgba(255,67,181,.45);z-index:0}
+
+.pre{font-size:max(17px,calc(24px*var(--k)));line-height:1.45;font-weight:500;color:#F3DCE9}
+.pre b{color:#fff;font-weight:900}
+.pre .hot{color:var(--neon);text-shadow:0 0 calc(18px*var(--k)) rgba(255,67,181,.55)}
+.pre .last{display:block;margin-top:calc(14px*var(--k));font-weight:800;color:var(--glow);font-size:max(17px,calc(22px*var(--k)))}
+.logo-stage{position:relative;margin:calc(26px*var(--k)) auto 0;width:min(92%,calc(460px*var(--k)))}
+.logo-stage img{position:relative;z-index:2;width:100%;filter:drop-shadow(0 0 calc(28px*var(--k)) rgba(255,67,181,.55));animation:float 6s ease-in-out infinite}
+.logo-stage::after{content:"";position:absolute;left:12%;right:12%;bottom:calc(-6px*var(--k));height:calc(30px*var(--k));border-radius:50%;background:radial-gradient(closest-side,rgba(255,67,181,.6),transparent);filter:blur(calc(6px*var(--k)));z-index:1}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-8px*var(--k)))}}
+.tagline{white-space:nowrap;display:flex;align-items:center;justify-content:center;margin-top:calc(18px*var(--k));font-size:max(17px,calc(22px*var(--k)));font-weight:700;color:#fff;letter-spacing:.02em}
+.tagline::before,.tagline::after{content:"";display:inline-block;flex:none;width:calc(26px*var(--k));height:1.5px;vertical-align:middle;margin:0 calc(12px*var(--k));background:linear-gradient(90deg,transparent,var(--neon))}
+.tagline::after{transform:scaleX(-1)}
+
+.kicker{margin:calc(46px*var(--k)) auto 0;display:inline-block;text-wrap:balance;font-size:max(15px,calc(19px*var(--k)));font-weight:800;color:var(--glow);padding-bottom:calc(10px*var(--k));border-bottom:2px solid var(--neon);box-shadow:0 calc(10px*var(--k)) calc(18px*var(--k)) calc(-14px*var(--k)) var(--neon)}
+.h1{text-wrap:balance;margin-top:calc(18px*var(--k));font-size:clamp(calc(36px*var(--k)),calc(9.6vw*var(--k)),calc(66px*var(--k)));line-height:1.12;font-weight:900;color:#fff;letter-spacing:-.01em}
+.h1 .neon{color:var(--neon);text-shadow:0 0 calc(22px*var(--k)) rgba(255,67,181,.65),0 0 calc(60px*var(--k)) rgba(214,28,131,.45)}
+.days{display:block;margin-top:calc(14px*var(--k));font-size:clamp(calc(58px*var(--k)),calc(17vw*var(--k)),calc(110px*var(--k)))!important;font-weight:900;line-height:1;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 calc(12px*var(--k)) #ff43b5,0 0 calc(34px*var(--k)) #ff43b5,0 0 calc(80px*var(--k)) #d61c83;animation:flick 5s linear infinite}
+@keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
+.evenif{margin:calc(34px*var(--k)) auto 0;display:grid;gap:calc(10px*var(--k));justify-items:center;font-size:max(17px,calc(22px*var(--k)));font-weight:600;color:#F3DCE9}
+.evenif span{display:inline-flex;align-items:center;gap:calc(10px*var(--k))}
+.evenif svg{width:calc(22px*var(--k));height:calc(22px*var(--k));flex:none}
+.evenif path{fill:none;stroke:var(--neon);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .7s var(--ease)}
+.evenif .in path{stroke-dashoffset:0}
+
+
+.vid{position:relative;z-index:2;margin:calc(46px*var(--k)) auto 0;width:min(78%,calc(330px*var(--k)));aspect-ratio:9/16;border-radius:calc(30px*var(--k));padding:calc(8px*var(--k));background:linear-gradient(160deg,rgba(255,169,223,.55),rgba(214,28,131,.15) 40%,rgba(255,67,181,.55));box-shadow:0 0 0 1px rgba(255,255,255,.08),0 calc(30px*var(--k)) calc(80px*var(--k)) rgba(214,28,131,.35),0 0 calc(120px*var(--k)) rgba(255,67,181,.18)}
+.vid .scr{position:relative;width:100%;height:100%;border-radius:calc(23px*var(--k));overflow:hidden;background:radial-gradient(80% 60% at 50% 35%,#4a1238,#14060f);display:grid;place-items:center}
+.vid .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.55}
+.vid .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,4,8,.85),transparent 55%)}
+.play{position:relative;z-index:2;width:calc(84px*var(--k));height:calc(84px*var(--k));border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(calc(6px*var(--k)))}
+.play::before{content:"";position:absolute;inset:calc(-10px*var(--k));border-radius:50%;border:2px solid var(--neon);opacity:0;animation:ping 2.2s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.play svg{width:calc(30px*var(--k));height:calc(30px*var(--k));margin-right:calc(-4px*var(--k));fill:#fff;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.vid .ph{position:absolute;z-index:2;bottom:calc(18px*var(--k));left:0;right:0;font-size:max(13px,calc(14px*var(--k)));color:var(--glow);font-weight:600}
+.hero-pola{position:relative;z-index:2;margin:calc(56px*var(--k)) auto 0;width:min(80%,calc(340px*var(--k)))}
+.polaroid.big{transform:rotate(-3deg);padding:calc(12px*var(--k)) calc(12px*var(--k)) calc(56px*var(--k));border-radius:calc(8px*var(--k));box-shadow:0 calc(30px*var(--k)) calc(70px*var(--k)) rgba(0,0,0,.55),0 0 calc(90px*var(--k)) rgba(255,67,181,.25)}
+.polaroid.big img{aspect-ratio:4/5;object-position:50% 15%}
+.polaroid.big .tape{top:calc(-20px*var(--k));width:calc(130px*var(--k));height:calc(36px*var(--k));background:rgba(255,214,236,.72);box-shadow:0 2px calc(6px*var(--k)) rgba(0,0,0,.18);transform:translateX(-50%) rotate(-5deg);-webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0);mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0)}
+.polaroid.big .cap{bottom:calc(12px*var(--k));font-size:max(17px,calc(24px*var(--k)))}
+.hero-end{height:calc(120px*var(--k))}
+
+
+.letter{background:var(--pearl);color:#2A0E1E;padding:calc(72px*var(--k)) 0 calc(80px*var(--k));--mk:rgba(255,67,181,.30)}
+.letter::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 100% 0%,rgba(255,169,223,.35),transparent 70%),radial-gradient(50% 35% at 0% 100%,rgba(255,169,223,.25),transparent 70%);pointer-events:none}
+.mail{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:calc(18px*var(--k));border-bottom:1.5px solid rgba(65,13,48,.14);padding-bottom:calc(22px*var(--k));margin-bottom:calc(34px*var(--k))}
+.mail dl{display:grid;gap:calc(8px*var(--k));font-size:max(15px,calc(19px*var(--k)))}
+.mail dt{display:inline;color:var(--fuchsia);font-weight:800;margin-left:calc(6px*var(--k))}
+.mail dd{display:inline;font-weight:700;color:#2A0E1E}
+.mail .row{padding-bottom:calc(8px*var(--k));border-bottom:1px dashed rgba(65,13,48,.16)}
+.mail .row:last-child{border:0;padding:0}
+.stamp{width:calc(118px*var(--k));transform:rotate(4deg)}
+.polaroid{position:relative;background:#fff;padding:calc(9px*var(--k)) calc(9px*var(--k)) calc(30px*var(--k));border-radius:calc(6px*var(--k));box-shadow:0 calc(18px*var(--k)) calc(40px*var(--k)) rgba(65,13,48,.25)}
+.polaroid img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 18%;border-radius:3px;background:linear-gradient(160deg,#ffd3ea,#f7a6d0)}
+.polaroid .tape{position:absolute;top:calc(-12px*var(--k));left:50%;width:calc(70px*var(--k));height:calc(22px*var(--k));transform:translateX(-50%) rotate(-4deg);background:rgba(255,67,181,.38)}
+.polaroid .cap{position:absolute;bottom:calc(6px*var(--k));left:0;right:0;text-align:center;font-size:max(13px,calc(13px*var(--k)));font-weight:800;color:var(--fuchsia)}
+
+.body p{margin-bottom:calc(20px*var(--k));font-size:max(17px,calc(22px*var(--k)))}
+.body p.lead{font-size:max(17px,calc(24px*var(--k)))}
+.big{font-size:calc(26px*var(--k));font-weight:800;line-height:1.4}
+.hook{display:block;font-size:calc(26px*var(--k));font-weight:900;line-height:1.3;margin:calc(44px*var(--k)) 0 calc(14px*var(--k));color:var(--fuchsia)}
+.dark .hook{color:var(--neon);text-shadow:0 0 calc(18px*var(--k)) rgba(255,67,181,.35)}
+
+
+.proof-phone{position:relative;width:min(66%,calc(270px*var(--k)));margin:calc(26px*var(--k)) auto calc(36px*var(--k));border-radius:calc(30px*var(--k));padding:calc(7px*var(--k));background:#111;box-shadow:0 calc(30px*var(--k)) calc(60px*var(--k)) rgba(65,13,48,.35),0 0 0 1px rgba(0,0,0,.2);transform:rotate(-2deg)}
+.proof-phone img{border-radius:calc(24px*var(--k))}
+.proof-phone .draw{vector-effect:none;stroke-width:2.1;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.in .proof-phone .draw,.proof-phone.in .draw,.proof-phone .draw.in{stroke-dashoffset:0}
+.proof-phone svg{position:absolute;inset:calc(7px*var(--k));width:calc(100% - calc(14px*var(--k)));height:calc(100% - calc(14px*var(--k)));overflow:visible;pointer-events:none}
+.draw{vector-effect:non-scaling-stroke;fill:none;stroke:#FF2E63;stroke-width:5;stroke-linecap:round;stroke-dasharray:var(--len,400);stroke-dashoffset:var(--len,400);transition:stroke-dashoffset 1.1s var(--ease) .3s;filter:drop-shadow(0 0 calc(6px*var(--k)) rgba(255,46,99,.6))}
+.in .draw{stroke-dashoffset:0}
+.in .draw.d2{transition-delay:1.2s}
+
+
+.quote{position:relative;margin:calc(34px*var(--k)) 0 calc(30px*var(--k));padding:calc(38px*var(--k)) calc(26px*var(--k)) calc(30px*var(--k));border-radius:calc(26px*var(--k));background:linear-gradient(150deg,var(--plum),var(--ink));color:#fff;text-align:center;box-shadow:0 calc(30px*var(--k)) calc(60px*var(--k)) rgba(65,13,48,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.quote::before{content:"״";position:absolute;top:calc(-34px*var(--k));right:calc(22px*var(--k));font-size:calc(110px*var(--k));line-height:1;font-weight:900;color:var(--neon);text-shadow:0 0 calc(24px*var(--k)) rgba(255,67,181,.7)}
+.quote p{font-size:calc(27px*var(--k));line-height:1.4;font-weight:800;margin:0}
+.quote p .neon{color:var(--glow)}
+.quote.light{background:#fff;color:#2A0E1E;border:1.5px solid rgba(214,28,131,.25);box-shadow:0 calc(24px*var(--k)) calc(50px*var(--k)) rgba(214,28,131,.15)}
+
+
+.dark{background:linear-gradient(180deg,var(--wine),#1a0613);color:#F6E4EE;padding:calc(90px*var(--k)) 0 calc(90px*var(--k));--mk:rgba(214,28,131,.6)}
+.dark .glowline{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,67,181,.6),transparent)}
+.dark p{font-size:max(17px,calc(22px*var(--k)));margin-bottom:calc(20px*var(--k))}
+
+.versus{position:relative;margin:calc(40px*var(--k)) 0 calc(18px*var(--k));display:grid;grid-template-columns:1fr;gap:calc(18px*var(--k));align-items:center}
+.v-img{position:relative;width:min(72%,calc(300px*var(--k)));margin:0 auto;border-radius:calc(22px*var(--k));overflow:visible}
+.v-img img{border-radius:calc(22px*var(--k));box-shadow:0 calc(30px*var(--k)) calc(70px*var(--k)) rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+.v-img svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.v-img .draw{stroke:var(--neon);filter:drop-shadow(0 0 calc(8px*var(--k)) var(--neon))}
+.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:calc(12px*var(--k));margin-top:calc(22px*var(--k))}
+.score{border-radius:calc(22px*var(--k));padding:calc(20px*var(--k)) calc(10px*var(--k)) calc(16px*var(--k));text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.score .n{display:block;font-size:calc(52px*var(--k));line-height:1;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.score .l{display:block;margin-top:calc(8px*var(--k));font-size:max(15px,calc(17px*var(--k)));color:var(--muted);font-weight:600}
+.score.zero{background:linear-gradient(160deg,rgba(214,28,131,.28),rgba(65,13,48,.4));border-color:rgba(255,67,181,.45);box-shadow:0 0 calc(40px*var(--k)) rgba(255,67,181,.18)}
+.score.zero .n{color:var(--neon);text-shadow:0 0 calc(22px*var(--k)) rgba(255,67,181,.7)}
+.punch{font-size:calc(28px*var(--k))!important;line-height:1.35;font-weight:900;color:#fff;text-align:center;margin:calc(26px*var(--k)) 0 calc(30px*var(--k))!important}
+
+
+.offers{width:min(86%,calc(380px*var(--k)));margin:calc(28px*var(--k)) auto calc(38px*var(--k));display:grid;gap:calc(18px*var(--k))}
+.offers img{width:100%;border-radius:calc(18px*var(--k));box-shadow:0 calc(24px*var(--k)) calc(60px*var(--k)) rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);opacity:0;transform:scale(.6) translateY(calc(30px*var(--k))) rotate(var(--r,0deg));transition:opacity .35s ease,transform .55s cubic-bezier(.3,1.6,.5,1)}
+.offers img:nth-child(odd){--r:-2.5deg;margin-left:8%}
+.offers img:nth-child(even){--r:2.5deg;margin-right:8%}
+.offers.in img{opacity:1;transform:rotate(var(--r))}
+.offers.in img:nth-child(2){transition-delay:.15s}.offers.in img:nth-child(3){transition-delay:.3s}.offers.in img:nth-child(4){transition-delay:.45s}.offers.in img:nth-child(5){transition-delay:.6s}
+.said-no{font-size:calc(27px*var(--k))!important;line-height:1.4;font-weight:800;color:#fff;text-align:center;margin:calc(8px*var(--k)) 0 calc(34px*var(--k))!important}
+.said-no .marker{--mk:rgba(255,67,181,.75);font-weight:900}
+.truth{margin:calc(40px*var(--k)) 0 0;padding:calc(32px*var(--k)) calc(24px*var(--k));border-radius:calc(24px*var(--k));border:2px solid var(--neon);background:rgba(255,67,181,.1);font-size:calc(27px*var(--k))!important;line-height:1.45;font-weight:800;text-align:center;color:#fff;animation:neonbox 3.2s ease-in-out infinite}
+.truth b{color:#fff;font-weight:900;text-shadow:0 0 calc(14px*var(--k)) rgba(255,67,181,.75)}
+@keyframes neonbox{0%,100%{box-shadow:0 0 calc(18px*var(--k)) rgba(255,67,181,.45),0 0 calc(60px*var(--k)) rgba(255,67,181,.22),inset 0 0 calc(22px*var(--k)) rgba(255,67,181,.18)}45%{box-shadow:0 0 calc(30px*var(--k)) rgba(255,67,181,.8),0 0 calc(100px*var(--k)) rgba(255,67,181,.4),inset 0 0 calc(34px*var(--k)) rgba(255,67,181,.3)}50%{box-shadow:0 0 calc(8px*var(--k)) rgba(255,67,181,.25),0 0 calc(30px*var(--k)) rgba(255,67,181,.1),inset 0 0 calc(10px*var(--k)) rgba(255,67,181,.1)}55%{box-shadow:0 0 calc(30px*var(--k)) rgba(255,67,181,.8),0 0 calc(100px*var(--k)) rgba(255,67,181,.4),inset 0 0 calc(34px*var(--k)) rgba(255,67,181,.3)}}
+
+
+.lies{background:var(--night);padding:calc(90px*var(--k)) 0 calc(96px*var(--k));text-align:center}
+.lies::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 50%,rgba(65,13,48,.65),transparent 70%)}
+.lies .intro{font-size:calc(26px*var(--k));font-weight:800;color:#fff;margin-bottom:calc(34px*var(--k))}
+.lies .intro .marker{--mk:rgba(214,28,131,.65)}
+.lie{position:relative;display:block;max-width:100%;margin:0 auto calc(46px*var(--k));font-size:max(17px,calc(24px*var(--k)));font-weight:600;color:#E9D3DF;line-height:1.45;padding:0 calc(4px*var(--k))}
+.lie .t{background:linear-gradient(var(--neon),var(--neon)) no-repeat right 56%/0% 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1s var(--ease) .5s;filter:drop-shadow(0 0 calc(6px*var(--k)) rgba(255,67,181,.6))}
+.lie.cut .t{background-size:100% 3px}
+.lie.cut{color:rgba(233,211,223,.55);transition:color .6s .9s}
+.verdict{margin-top:calc(54px*var(--k))}
+.verdict .small{font-size:max(17px,calc(22px*var(--k)));color:var(--muted);font-weight:600;margin-bottom:calc(14px*var(--k))}
+.verdict .huge{font-size:clamp(calc(34px*var(--k)),calc(8.6vw*var(--k)),calc(58px*var(--k)));line-height:1.15;font-weight:900;color:#fff}
+.verdict .huge .neon{color:var(--neon);text-shadow:0 0 calc(24px*var(--k)) rgba(255,67,181,.6)}
+
+
+.turn{background:var(--blush);color:#2A0E1E;padding:calc(90px*var(--k)) 0 calc(90px*var(--k));--mk:rgba(255,67,181,.32)}
+.turn .opener{font-size:calc(30px*var(--k));font-weight:900;line-height:1.3;text-align:center;margin-bottom:calc(28px*var(--k))}
+.turn .opener .neonp{color:var(--fuchsia)}
+.turn p{font-size:max(17px,calc(22px*var(--k)));margin-bottom:calc(20px*var(--k))}
+.fail{display:flex;gap:calc(12px*var(--k));justify-content:center;margin:calc(8px*var(--k)) 0 calc(28px*var(--k))}
+.fail span{flex:1;max-width:calc(220px*var(--k));border-radius:calc(18px*var(--k));background:#fff;border:1.5px solid rgba(65,13,48,.1);padding:calc(16px*var(--k)) calc(10px*var(--k));text-align:center;font-size:max(15px,calc(17px*var(--k)));color:#6b4a5c;font-weight:600}
+.fail b{display:block;font-size:calc(32px*var(--k));color:#2A0E1E;font-weight:900;line-height:1.15}
+
+.path{position:relative;margin:calc(30px*var(--k)) 0 calc(34px*var(--k));padding-right:calc(46px*var(--k))}
+.path::before{content:"";position:absolute;right:calc(17px*var(--k));top:calc(12px*var(--k));bottom:calc(12px*var(--k));width:3px;border-radius:3px;background:rgba(214,28,131,.15)}
+.path .fill{position:absolute;right:calc(17px*var(--k));top:calc(12px*var(--k));width:3px;border-radius:3px;height:0;background:linear-gradient(var(--neon),var(--fuchsia));box-shadow:0 0 calc(12px*var(--k)) var(--neon);transition:height 2.2s var(--ease) .2s}
+.path.in .fill{height:calc(100% - calc(24px*var(--k)))}
+.step{position:relative;display:flex;align-items:center;min-height:calc(60px*var(--k));font-size:max(17px,calc(23px*var(--k)));font-weight:800;color:#2A0E1E;opacity:.25;transition:opacity .4s}
+.step::before{content:"";position:absolute;right:calc(-38px*var(--k));width:calc(21px*var(--k));height:calc(21px*var(--k));border-radius:50%;background:#fff;border:3px solid rgba(214,28,131,.3);transition:all .4s}
+.path.in .step{opacity:1}
+.path.in .step::before{background:var(--neon);border-color:#fff;box-shadow:0 0 0 3px var(--neon),0 0 calc(18px*var(--k)) var(--neon)}
+.path.in .step:nth-of-type(1),.path.in .step:nth-of-type(1)::before{transition-delay:.3s}
+.path.in .step:nth-of-type(2),.path.in .step:nth-of-type(2)::before{transition-delay:.7s}
+.path.in .step:nth-of-type(3),.path.in .step:nth-of-type(3)::before{transition-delay:1.1s}
+.path.in .step:nth-of-type(4),.path.in .step:nth-of-type(4)::before{transition-delay:1.5s}
+.path.in .step:nth-of-type(5),.path.in .step:nth-of-type(5)::before{transition-delay:1.9s}
+.result{margin:calc(34px*var(--k)) 0 calc(12px*var(--k));text-align:center}
+.result .n{display:block;font-size:clamp(calc(52px*var(--k)),calc(14vw*var(--k)),calc(92px*var(--k)));line-height:1.05;font-weight:900;color:var(--fuchsia)}
+.result .todo{display:inline-block;border:2.5px dashed var(--fuchsia);border-radius:calc(18px*var(--k));padding:calc(10px*var(--k)) calc(18px*var(--k));font-size:max(17px,calc(22px*var(--k)));font-weight:800;color:var(--fuchsia);background:#fff}
+.result .l{display:block;margin-top:calc(10px*var(--k));font-size:max(17px,calc(22px*var(--k)));font-weight:700}
+
+.sales{display:grid;gap:calc(16px*var(--k));margin:calc(26px*var(--k)) calc(50% - min(50vw - calc(8px*var(--k)),calc(330px*var(--k)))) calc(34px*var(--k));width:min(100vw - calc(16px*var(--k)),calc(660px*var(--k)))}
+.notif{position:relative;width:92%;border-radius:calc(20px*var(--k));overflow:hidden;box-shadow:0 calc(26px*var(--k)) calc(60px*var(--k)) rgba(65,13,48,.35),0 0 0 1px rgba(0,0,0,.08);transform:translateY(calc(-40px*var(--k))) scale(.9);opacity:0;transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+.notif:nth-child(odd){justify-self:end;--r:-1.5deg}
+.notif:nth-child(even){justify-self:start;--r:1.5deg}
+.sales.in .notif{transform:rotate(var(--r));opacity:1}
+.sales.in .notif:nth-child(2){transition-delay:.35s}.sales.in .notif:nth-child(3){transition-delay:.7s}.sales.in .notif:nth-child(4){transition-delay:1.05s}.sales.in .notif:nth-child(5){transition-delay:1.4s}
+.notif::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);transform:translateX(120%);animation:shine 3.6s ease-in-out 1.2s infinite}
+@keyframes shine{0%{transform:translateX(120%)}40%,100%{transform:translateX(-120%)}}
+
+
+.reveal{background:radial-gradient(110% 60% at 50% 30%,#3d0c2c,var(--ink) 60%,var(--night));padding:calc(96px*var(--k)) 0 calc(110px*var(--k));text-align:center;--mk:rgba(214,28,131,.6)}
+.reveal p{font-size:max(17px,calc(22px*var(--k)));margin-bottom:calc(18px*var(--k));color:#F6E4EE}
+.simple{font-size:max(17px,calc(24px*var(--k)))!important;color:var(--muted)!important}
+.reveal .offer-line{font-size:clamp(calc(32px*var(--k)),calc(8vw*var(--k)),calc(52px*var(--k)));line-height:1.2;font-weight:900;color:#fff;margin:calc(10px*var(--k)) 0 calc(26px*var(--k))}
+.decide{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(10px*var(--k)) calc(14px*var(--k));margin:calc(6px*var(--k)) 0 calc(36px*var(--k));font-size:max(17px,calc(24px*var(--k)));font-weight:800}
+.chip{display:inline-flex;align-items:center;gap:calc(10px*var(--k));padding:calc(12px*var(--k)) calc(20px*var(--k));border-radius:calc(16px*var(--k));background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.chip.ai{background:linear-gradient(135deg,rgba(214,28,131,.45),rgba(65,13,48,.5));border-color:rgba(255,67,181,.6);box-shadow:0 0 calc(30px*var(--k)) rgba(255,67,181,.3)}
+.decide .arrow{color:var(--neon);font-size:calc(28px*var(--k));line-height:1}
+@media (max-width:600px){.decide{flex-direction:column}.decide .arrow{transform:rotate(-90deg)}}
+.dm{position:relative;margin:calc(26px*var(--k)) auto calc(36px*var(--k));width:fit-content;max-width:100%;padding:calc(18px*var(--k)) calc(24px*var(--k));border-radius:calc(26px*var(--k)) calc(26px*var(--k)) calc(6px*var(--k)) calc(26px*var(--k));background:linear-gradient(135deg,#8a1a6a,#d61c83);color:#fff;font-size:calc(25px*var(--k));font-weight:800;box-shadow:0 calc(20px*var(--k)) calc(50px*var(--k)) rgba(214,28,131,.35)}
+.dm small{position:absolute;bottom:calc(-26px*var(--k));left:calc(6px*var(--k));font-size:max(13px,calc(14px*var(--k)));color:var(--muted);font-weight:600}
+.born{margin-top:calc(60px*var(--k))}
+.born .pre2{font-size:max(17px,calc(24px*var(--k)));font-weight:700;color:#fff}
+.logo-big{position:relative;width:min(96%,calc(560px*var(--k)));margin:calc(20px*var(--k)) auto calc(6px*var(--k))}
+.logo-big img{position:relative;z-index:2;filter:drop-shadow(0 0 calc(40px*var(--k)) rgba(255,67,181,.6))}
+.logo-big .burst{position:absolute;inset:-30%;z-index:1;background:radial-gradient(closest-side,rgba(255,67,181,.45),transparent 70%);animation:breathe2 4s ease-in-out infinite}
+@keyframes breathe2{0%,100%{opacity:.6;transform:scale(.95)}50%{opacity:1;transform:scale(1.05)}}
+.mock{position:relative;margin:calc(34px*var(--k)) calc(50% - 50vw) calc(10px*var(--k));width:100vw;max-width:none}
+.mock img{position:relative;width:min(94%,calc(1040px*var(--k)));margin:0 auto;filter:drop-shadow(0 calc(24px*var(--k)) calc(40px*var(--k)) rgba(0,0,0,.45))}
+.mock:before{content:"";position:absolute;left:50%;top:50%;width:min(110vw,calc(1200px*var(--k)));height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,67,181,.28),transparent);pointer-events:none}
+.benefits{margin:calc(34px*var(--k)) auto 0;display:grid;gap:calc(14px*var(--k));text-align:right;max-width:calc(560px*var(--k))}
+.ben{display:flex;gap:calc(14px*var(--k));align-items:flex-start;padding:calc(18px*var(--k)) calc(20px*var(--k));border-radius:calc(20px*var(--k));background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:max(16px,calc(21px*var(--k)));line-height:1.45}
+.ben b{color:#fff;font-weight:900}
+.ben svg{width:calc(28px*var(--k));height:calc(28px*var(--k));flex:none;margin-top:2px}
+.ben svg circle{fill:rgba(255,67,181,.15);stroke:var(--neon);stroke-width:1.5}
+.ben svg path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .6s var(--ease) .35s}
+.ben.in svg path{stroke-dashoffset:0}
+.copyline{margin-top:calc(30px*var(--k))!important;font-size:max(17px,calc(24px*var(--k)))!important;font-weight:800;color:#fff!important}
+.end{margin-top:calc(70px*var(--k))}
+.end .soft{font-size:max(17px,calc(23px*var(--k)))!important}
+.end .sma{color:var(--neon);text-shadow:0 0 calc(16px*var(--k)) rgba(255,67,181,.6)}
+.end-title{margin-top:calc(30px*var(--k));font-size:clamp(calc(32px*var(--k)),calc(8.4vw*var(--k)),calc(56px*var(--k)));line-height:1.18;font-weight:900;color:#fff}
+.end-title .neon{color:var(--neon);text-shadow:0 0 calc(24px*var(--k)) rgba(255,67,181,.6)}
+.down{margin:calc(30px*var(--k)) auto 0;width:calc(46px*var(--k));height:calc(46px*var(--k));border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,67,181,.6);animation:bob 1.8s ease-in-out infinite}
+.down svg{width:calc(20px*var(--k));height:calc(20px*var(--k));stroke:var(--neon);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(8px*var(--k)))}}
+.note{background:#000;color:#bbb;text-align:center;font-size:max(13px,calc(15px*var(--k)));padding:calc(30px*var(--k)) calc(20px*var(--k))}
+.note a{color:#FFA9DF;text-decoration:none;font-weight:700}.note a:hover{text-decoration:underline}
+
+
+
+.how{background:var(--pearl);color:#2A0E1E;padding:calc(84px*var(--k)) 0 calc(100px*var(--k));--mk:rgba(255,67,181,.32)}
+.how-title{text-align:center;font-size:clamp(calc(36px*var(--k)),calc(9.4vw*var(--k)),calc(58px*var(--k)));line-height:1.15;font-weight:900;color:var(--fuchsia)}
+.steps{list-style:none;margin:calc(42px*var(--k)) 0 0;display:grid;gap:calc(18px*var(--k))}
+.st{position:relative;display:flex;gap:calc(16px*var(--k));align-items:center;padding:calc(20px*var(--k)) calc(20px*var(--k)) calc(20px*var(--k)) calc(18px*var(--k));border-radius:calc(24px*var(--k));background:#fff;border:1.5px solid rgba(214,28,131,.14);box-shadow:0 calc(14px*var(--k)) calc(34px*var(--k)) rgba(65,13,48,.09);font-size:max(16px,calc(21px*var(--k)));font-weight:600;line-height:1.45;opacity:0;transform:translateY(calc(34px*var(--k))) rotate(-2.2deg);transition:opacity .7s var(--ease),transform .9s cubic-bezier(.3,1.35,.5,1)}
+.st:nth-child(even){transform:translateY(calc(34px*var(--k))) rotate(2.2deg)}
+.st.in{opacity:1;transform:none}
+.st b{font-weight:900;color:#2A0E1E}
+.st .num{flex:none;width:calc(52px*var(--k));text-align:center;font-size:calc(60px*var(--k));font-weight:900;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--fuchsia)}
+.st.top{background:linear-gradient(150deg,var(--plum),var(--ink));border-color:rgba(255,67,181,.55);color:#F6E4EE;box-shadow:0 calc(24px*var(--k)) calc(60px*var(--k)) rgba(65,13,48,.4),0 0 calc(40px*var(--k)) rgba(255,67,181,.25)}
+.st.top b{color:#fff}
+.st.top .num{-webkit-text-stroke:2px var(--neon);filter:drop-shadow(0 0 calc(10px*var(--k)) rgba(255,67,181,.8))}
+.bridge{margin-top:calc(60px*var(--k));text-align:center;font-size:clamp(calc(28px*var(--k)),calc(7.2vw*var(--k)),calc(44px*var(--k)));line-height:1.3;font-weight:900;text-wrap:balance}
+.buyers{display:flex;gap:calc(16px*var(--k));overflow-x:auto;scroll-snap-type:x mandatory;margin:calc(40px*var(--k)) calc(50% - 50vw) 0;padding:calc(18px*var(--k)) max(calc(20px*var(--k)),calc(50vw - calc(380px*var(--k)))) calc(30px*var(--k));scrollbar-width:none}
+.buyers::-webkit-scrollbar{display:none}
+.buyer{flex:none;width:78vw;max-width:calc(340px*var(--k));scroll-snap-align:center;border-radius:calc(22px*var(--k));overflow:hidden;background:#1c1c1e;box-shadow:0 calc(22px*var(--k)) calc(44px*var(--k)) rgba(65,13,48,.28),0 0 0 1px rgba(0,0,0,.06);transform:rotate(-2deg);align-self:center}
+.buyer:nth-child(even){transform:rotate(2deg)}
+.buyer img{display:block;width:100%}
+.how .down{margin-top:calc(20px*var(--k))}
+.how .down{border-color:rgba(214,28,131,.5)}
+.how .down svg{stroke:var(--fuchsia)}
+
+
+@media (min-width:900px){
+  body{font-size:max(17px,calc(23px*var(--k)))}
+  .wrap{width:min(100% - calc(80px*var(--k)),calc(820px*var(--k)))}
+  .hero{padding-top:calc(80px*var(--k))}
+  .pre{font-size:calc(28px*var(--k))}
+  .body p,.dark p,.turn p,.reveal p{font-size:max(17px,calc(24px*var(--k)))}
+  .hook{font-size:calc(32px*var(--k))}
+  .quote p{font-size:calc(34px*var(--k))}
+  .versus{grid-template-columns:1fr 1fr;gap:calc(40px*var(--k))}
+  .v-img{width:100%}
+  .scoreboard{grid-template-columns:1fr;margin:0}
+  .score .n{font-size:calc(72px*var(--k))}
+  .lie{font-size:calc(30px*var(--k))}
+  .turn .opener{font-size:calc(38px*var(--k))}
+  .step{font-size:calc(27px*var(--k))}
+  .proof-phone{width:calc(290px*var(--k))}
+  .stamp{width:calc(150px*var(--k))}
+  .st{font-size:calc(25px*var(--k));padding:calc(24px*var(--k)) calc(28px*var(--k))}
+  .st .num{font-size:calc(70px*var(--k));width:calc(64px*var(--k))}
+  .buyers{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(34px*var(--k));overflow:visible;padding:calc(18px*var(--k)) 0 calc(20px*var(--k));width:min(calc(1100px*var(--k)),92vw);margin-inline:calc(50% - min(calc(550px*var(--k)),46vw))}
+  .buyer{width:auto;max-width:none}
+}
+
+
+.parts{background:radial-gradient(120% 50% at 50% 0%,#3d0c2c,var(--ink) 55%,var(--night));padding:calc(96px*var(--k)) 0 calc(110px*var(--k));--mk:rgba(255,67,181,.34)}
+.parts-title{text-align:center;font-size:clamp(calc(34px*var(--k)),calc(8.6vw*var(--k)),calc(56px*var(--k)));line-height:1.18;font-weight:900;color:#fff;text-wrap:balance;margin-bottom:calc(54px*var(--k))}
+.parts-title .neon{color:var(--neon);text-shadow:0 0 calc(22px*var(--k)) rgba(255,67,181,.6)}
+.parts-todo{text-align:center;margin:calc(-30px*var(--k)) 0 calc(40px*var(--k))}
+.part-list{display:grid;gap:calc(44px*var(--k));max-width:calc(620px*var(--k));margin-inline:auto}
+.part{position:relative;background:var(--pearl);color:#2A0E1E;border-radius:calc(26px*var(--k));padding:calc(40px*var(--k)) calc(20px*var(--k)) calc(22px*var(--k));text-align:right;box-shadow:0 calc(26px*var(--k)) calc(60px*var(--k)) rgba(0,0,0,.45),0 0 0 1px rgba(255,169,223,.25);display:grid;gap:calc(18px*var(--k))}
+.part.rv{transform:translateY(calc(40px*var(--k))) rotate(-1.5deg)}
+.part.rv.in{transform:none}
+.part .pill{position:absolute;top:calc(-22px*var(--k));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - calc(20px*var(--k)));padding:calc(10px*var(--k)) calc(26px*var(--k));border-radius:calc(999px*var(--k));background:linear-gradient(135deg,var(--plum),var(--fuchsia));color:#fff;font-size:max(16px,calc(21px*var(--k)));font-weight:900;line-height:1.3;box-shadow:0 calc(10px*var(--k)) calc(24px*var(--k)) rgba(214,28,131,.4)}
+.part .pline{font-size:max(16px,calc(21px*var(--k)));line-height:1.5;font-weight:500;margin-bottom:calc(14px*var(--k));text-wrap:pretty}
+.part .learn{font-size:max(16px,calc(20px*var(--k)));font-weight:900;color:var(--fuchsia);margin-bottom:calc(10px*var(--k))}
+.part ul{list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:calc(9px*var(--k))}
+.part li{display:inline-flex;align-items:center;gap:calc(10px*var(--k));max-width:100%;background:var(--blush);border-radius:calc(14px*var(--k));padding:calc(9px*var(--k)) calc(14px*var(--k)) calc(9px*var(--k)) calc(16px*var(--k));font-size:max(15px,calc(18px*var(--k)));font-weight:600;line-height:1.4}
+.part li svg{flex:none;width:calc(26px*var(--k));height:calc(26px*var(--k));border-radius:50%;background:var(--fuchsia);padding:calc(5px*var(--k));fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pval{display:flex;align-items:baseline;flex-wrap:wrap;gap:calc(4px*var(--k)) calc(14px*var(--k));margin-top:calc(16px*var(--k))}
+.pval .was b{position:relative;display:inline-block;font-size:max(17px,calc(22px*var(--k)));font-weight:800;color:#8A6577;white-space:nowrap}
+.pval .was b::after{content:"";position:absolute;right:calc(-4px*var(--k));left:calc(-4px*var(--k));top:54%;height:3px;border-radius:3px;background:var(--fuchsia);box-shadow:0 0 calc(6px*var(--k)) rgba(255,67,181,.7);transform:scaleX(0);transform-origin:right;transition:transform .8s var(--ease) .6s}
+.part.in .pval .was b::after{transform:scaleX(1)}
+.pval .incl{font-size:max(17px,calc(22px*var(--k)));font-weight:900;color:var(--fuchsia);white-space:nowrap}
+.lap{justify-self:center;width:min(100%,calc(270px*var(--k)))}
+.lap-screen{aspect-ratio:16/10;border:calc(9px*var(--k)) solid #2A0E1E;border-bottom-width:calc(12px*var(--k));border-radius:calc(12px*var(--k)) calc(12px*var(--k)) calc(4px*var(--k)) calc(4px*var(--k));background:repeating-linear-gradient(135deg,#FBE3F0 0 calc(10px*var(--k)),#FFF5FA calc(10px*var(--k)) calc(20px*var(--k)));display:grid;place-items:center;padding:calc(10px*var(--k));text-align:center}
+.lap-screen span{font-size:max(13px,calc(13px*var(--k)));font-weight:700;color:#9A3E73;line-height:1.35;border:2px dashed #E7A6C8;border-radius:calc(8px*var(--k));padding:calc(6px*var(--k)) calc(8px*var(--k))}
+.lap-base{height:calc(12px*var(--k));margin:0 -9%;background:linear-gradient(#5A2A45,#2A0E1E);border-radius:0 0 calc(14px*var(--k)) calc(14px*var(--k))}
+@media (min-width:900px){
+  .parts .wrap{width:min(100% - calc(40px*var(--k)),calc(1080px*var(--k)))}
+  .part-list{max-width:none;gap:calc(56px*var(--k))}
+  .part{grid-template-columns:1fr calc(480px*var(--k));align-items:center;gap:calc(34px*var(--k));padding:calc(84px*var(--k)) calc(36px*var(--k)) calc(34px*var(--k))}
+  .part .pline{font-size:calc(25px*var(--k))}
+  .part .pill{font-size:max(17px,calc(24px*var(--k)))}
+  .pval .was b,.pval .incl{font-size:calc(26px*var(--k))}
+  .lap{width:100%}
+}
+
+.recap{background:var(--pearl);color:#2A0E1E;padding:calc(90px*var(--k)) 0 calc(100px*var(--k));--mk:rgba(255,67,181,.32)}
+.recap-title{text-align:center;font-size:clamp(calc(40px*var(--k)),calc(11vw*var(--k)),calc(66px*var(--k)));line-height:1.15;font-weight:900;color:#2A0E1E;text-wrap:balance}
+.recap-intro{text-align:center;font-size:max(17px,calc(22px*var(--k)));font-weight:700;color:#6B4A5C;max-width:calc(640px*var(--k));margin:calc(18px*var(--k)) auto calc(34px*var(--k));text-wrap:balance}
+.recap-box{max-width:calc(700px*var(--k));margin:0 auto;background:#fff;border-radius:calc(26px*var(--k));padding:calc(24px*var(--k)) calc(20px*var(--k));box-shadow:0 calc(20px*var(--k)) calc(50px*var(--k)) rgba(65,13,48,.12),0 0 0 1px rgba(214,28,131,.14)}
+.recap-box h3{font-size:max(16px,calc(21px*var(--k)));font-weight:900;color:var(--fuchsia);margin:calc(22px*var(--k)) 0 calc(6px*var(--k));padding-bottom:calc(6px*var(--k));border-bottom:2px solid rgba(214,28,131,.16)}
+.recap-box h3:first-child{margin-top:0}
+.recap-box ul{list-style:none}
+.recap-box li{display:flex;align-items:flex-start;justify-content:space-between;gap:calc(12px*var(--k));padding:calc(9px*var(--k)) 0;border-bottom:1px dashed rgba(65,13,48,.14);font-size:max(15px,calc(19px*var(--k)));font-weight:600;line-height:1.45;text-wrap:pretty}
+.recap-box li:last-child{border-bottom:0}
+.recap-box .tag{flex:none;margin-top:2px;font-size:max(13px,calc(15px*var(--k)));font-weight:800;color:var(--plum);background:var(--blush);border-radius:calc(999px*var(--k));padding:3px calc(12px*var(--k));white-space:nowrap}
+.recap-price{max-width:calc(700px*var(--k));margin:calc(28px*var(--k)) auto calc(30px*var(--k));background:linear-gradient(160deg,var(--plum),var(--wine));color:var(--pearl);border-radius:calc(24px*var(--k));padding:calc(26px*var(--k)) calc(20px*var(--k));text-align:center;box-shadow:0 calc(20px*var(--k)) calc(50px*var(--k)) rgba(65,13,48,.25)}
+.recap-price .rc-val{font-size:max(17px,calc(22px*var(--k)));font-weight:700;color:var(--glow)}
+.recap-price .rc-pr{font-size:clamp(calc(30px*var(--k)),calc(8.4vw*var(--k)),calc(42px*var(--k)));line-height:1.2;font-weight:900;margin-top:calc(8px*var(--k));color:#fff}
+.recap-price .rc-pay{font-size:max(15px,calc(19px*var(--k)));color:#f0d7e6;margin-top:calc(4px*var(--k))}
+.recap-price .rc-sc{font-size:max(15px,calc(19px*var(--k)));font-weight:800;margin-top:calc(14px*var(--k));color:#fff}
+.recap .btn{max-width:calc(640px*var(--k));margin:0 auto;text-decoration:none}
+.recap .recap-form{max-width:calc(640px*var(--k));margin:0 auto;background:#fff;box-shadow:0 calc(20px*var(--k)) calc(50px*var(--k)) rgba(65,13,48,.16),0 0 0 3px rgba(214,28,131,.22)}
+@media (min-width:900px){.recap-box{padding:calc(30px*var(--k)) calc(34px*var(--k))}.recap-box li{font-size:max(16px,calc(21px*var(--k)))}.recap-box h3{font-size:max(17px,calc(23px*var(--k)))}.recap-intro{font-size:max(17px,calc(24px*var(--k)))}}
+
+.bonuses{background:var(--blush);color:#2A0E1E;padding:calc(96px*var(--k)) 0 calc(110px*var(--k));--mk:rgba(255,67,181,.32)}
+.bonuses::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 35% at 100% 0%,rgba(255,169,223,.45),transparent 70%),radial-gradient(55% 30% at 0% 100%,rgba(255,169,223,.35),transparent 70%);pointer-events:none}
+.bn-title{text-align:center;font-size:clamp(calc(38px*var(--k)),calc(10vw*var(--k)),calc(64px*var(--k)));line-height:1.1;font-weight:900;color:var(--fuchsia)}
+.bn-sub{text-align:center;margin:calc(18px*var(--k)) auto calc(50px*var(--k));max-width:calc(600px*var(--k));font-size:max(17px,calc(23px*var(--k)));line-height:1.5;font-weight:600;text-wrap:balance}
+.bn-sub b{font-weight:900}
+.bn-list{display:grid;gap:calc(44px*var(--k));max-width:calc(620px*var(--k));margin-inline:auto}
+.bonus{position:relative;background:#fff;border-radius:calc(28px*var(--k));padding:calc(44px*var(--k)) calc(22px*var(--k)) 0;text-align:center;overflow:hidden;border:1.5px solid rgba(214,28,131,.16);box-shadow:0 calc(26px*var(--k)) calc(54px*var(--k)) rgba(65,13,48,.16)}
+.bonus.rv{transform:translateY(calc(40px*var(--k))) rotate(1.5deg)}
+.bonus.rv:nth-child(even){transform:translateY(calc(40px*var(--k))) rotate(-1.5deg)}
+.bonus.rv.in{transform:none}
+.bonus .bn-n{display:inline-block;padding:calc(7px*var(--k)) calc(22px*var(--k));border-radius:calc(999px*var(--k));background:linear-gradient(135deg,var(--plum),var(--fuchsia));color:#fff;font-size:max(15px,calc(18px*var(--k)));font-weight:900;box-shadow:0 calc(10px*var(--k)) calc(22px*var(--k)) rgba(214,28,131,.35)}
+.bonus h3{margin:calc(16px*var(--k)) 0 calc(14px*var(--k));font-size:calc(27px*var(--k));line-height:1.3;font-weight:900;color:#2A0E1E;text-wrap:balance}
+.bonus p{font-size:max(16px,calc(20px*var(--k)));line-height:1.55;margin-bottom:calc(12px*var(--k))}
+.bonus .def{font-size:max(15px,calc(17px*var(--k)));color:#7a5a6c;font-weight:600}
+.bonus .saves{font-weight:900;color:var(--fuchsia);font-size:max(16px,calc(21px*var(--k)));margin-bottom:calc(24px*var(--k))}
+.bonus .todo{display:inline-block;border:2px dashed var(--fuchsia);border-radius:calc(12px*var(--k));padding:2px calc(10px*var(--k));font-size:max(13px,calc(16px*var(--k)));font-weight:800;color:var(--fuchsia);background:#fff;vertical-align:middle}
+.bonus .ask{display:block;width:fit-content;margin:calc(-4px*var(--k)) auto calc(18px*var(--k))}
+
+.val{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:calc(6px*var(--k)) calc(18px*var(--k));margin:0 calc(-22px*var(--k));padding:calc(18px*var(--k)) calc(16px*var(--k)) calc(20px*var(--k));background:linear-gradient(150deg,var(--plum),var(--ink));color:#F6E4EE}
+.val .was{position:relative;font-size:max(16px,calc(20px*var(--k)));font-weight:700;color:var(--muted);white-space:nowrap}
+.val .was b{font-size:calc(26px*var(--k));font-weight:900;color:#fff}
+.val .was b{position:relative;display:inline-block}
+.val .was b::after{content:"";position:absolute;right:calc(-4px*var(--k));left:calc(-4px*var(--k));top:54%;height:3px;border-radius:3px;background:var(--neon);box-shadow:0 0 calc(8px*var(--k)) var(--neon);transform:scaleX(0);transform-origin:right;transition:transform .8s var(--ease) .6s}
+.bonus.in .val .was b::after{transform:scaleX(1)}
+.val .free{font-size:max(17px,calc(23px*var(--k)));font-weight:900;color:#fff;white-space:nowrap}
+.val .free span{color:var(--neon);text-shadow:0 0 calc(16px*var(--k)) rgba(255,67,181,.7)}
+@media (min-width:900px){
+  .bn-list{max-width:calc(720px*var(--k));gap:calc(48px*var(--k))}
+  .bonus{display:flex;flex-direction:column;align-items:center;padding:calc(48px*var(--k)) calc(30px*var(--k)) 0}
+  .bonus .val{align-self:stretch}
+  .bonus .val{margin:auto calc(-30px*var(--k)) 0}
+  .bonus h3{font-size:calc(30px*var(--k))}
+  .bonus p{font-size:max(17px,calc(22px*var(--k)))}
+  .bn-sub{font-size:calc(26px*var(--k))}
+}
+
+.price{background:radial-gradient(120% 45% at 50% 0%,#4a0f35,var(--ink) 50%,var(--night));padding:calc(100px*var(--k)) 0 calc(110px*var(--k));text-align:center;scroll-margin-top:calc(50px*var(--k));--mk:rgba(214,28,131,.6)}
+.price .sky .o1{top:calc(-220px*var(--k))}
+.pr-card{position:relative;max-width:calc(640px*var(--k));margin:0 auto;padding:calc(44px*var(--k)) calc(22px*var(--k)) calc(40px*var(--k));border-radius:calc(32px*var(--k));background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1.5px solid rgba(255,67,181,.35);box-shadow:0 calc(40px*var(--k)) calc(90px*var(--k)) rgba(0,0,0,.55),0 0 calc(80px*var(--k)) rgba(255,67,181,.14),inset 0 1px 0 rgba(255,255,255,.08)}
+.pr-worth{font-size:max(16px,calc(20px*var(--k)));font-weight:600;color:var(--muted)}
+.pr-worth b{display:block;margin-top:calc(4px*var(--k));font-size:clamp(calc(46px*var(--k)),calc(12vw*var(--k)),calc(66px*var(--k)));line-height:1;font-weight:900;color:#fff}
+.pr-reg{margin-top:calc(22px*var(--k));font-size:max(16px,calc(20px*var(--k)));font-weight:600;color:var(--muted)}
+.pr-reg s{position:relative;display:inline-block;margin-top:calc(4px*var(--k));text-decoration:none;font-size:calc(36px*var(--k));font-weight:900;color:#E9D3DF}
+.pr-reg s::after{content:"";position:absolute;right:calc(-8px*var(--k));left:calc(-8px*var(--k));top:50%;height:calc(4px*var(--k));margin-top:-2px;border-radius:calc(4px*var(--k));background:var(--neon);box-shadow:0 0 calc(10px*var(--k)) var(--neon);transform:rotate(-14deg);transform-origin:center;clip-path:inset(0 0 0 100%);transition:clip-path .35s cubic-bezier(.23,1,.32,1) .25s}
+.pr-reg.in s::after{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.pr-reg s::after{transition:none}}
+.pr-not{margin:calc(30px*var(--k)) 0 calc(26px*var(--k));font-size:clamp(calc(28px*var(--k)),calc(7.4vw*var(--k)),calc(42px*var(--k)));line-height:1.25;font-weight:900;color:var(--neon);text-shadow:0 0 calc(22px*var(--k)) rgba(255,67,181,.55);text-wrap:balance}
+.pr-why p{font-size:max(16px,calc(21px*var(--k)));line-height:1.55;margin-bottom:calc(10px*var(--k));color:#F6E4EE}
+.pr-why p.dec{margin-top:calc(18px*var(--k));font-weight:900;color:#fff;font-size:max(17px,calc(22px*var(--k)))}
+.pr-today{margin-top:calc(28px*var(--k));font-size:max(17px,calc(22px*var(--k)));font-weight:700;color:#fff}
+.pr-hurry{margin-top:calc(12px*var(--k));font-size:max(16px,calc(21px*var(--k)));font-weight:600;color:var(--glow)}
+.pr-yours{margin-top:calc(34px*var(--k));font-size:max(17px,calc(23px*var(--k)));font-weight:800;color:#fff}
+.pr-big{display:flex;align-items:flex-start;justify-content:center;gap:calc(6px*var(--k));margin-top:calc(6px*var(--k));line-height:1;font-weight:900;color:#fff;text-shadow:0 0 calc(18px*var(--k)) #ff43b5,0 0 calc(50px*var(--k)) #d61c83}
+.pr-big b{font-size:clamp(calc(96px*var(--k)),calc(27vw*var(--k)),calc(150px*var(--k)));font-weight:900}
+.pr-big small{margin-top:.5em;font-size:clamp(calc(40px*var(--k)),calc(10vw*var(--k)),calc(60px*var(--k)))}
+.pr-pay{margin-top:calc(12px*var(--k));font-size:max(17px,calc(22px*var(--k)));font-weight:700;color:var(--glow)}
+.pr-trust{margin:calc(30px*var(--k)) auto 0;display:grid;gap:calc(10px*var(--k));max-width:calc(520px*var(--k))}
+.pr-trust p{display:flex;gap:calc(10px*var(--k));align-items:flex-start;text-align:right;font-size:max(15px,calc(18px*var(--k)));line-height:1.5;color:#E9D3DF}
+.pr-trust p b{color:#fff}
+.pr-trust svg{flex:none;width:calc(22px*var(--k));height:calc(22px*var(--k));margin-top:2px;fill:none;stroke:var(--neon);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pr-must{margin:calc(30px*var(--k)) 0 0;padding:calc(18px*var(--k)) calc(18px*var(--k));border-radius:calc(20px*var(--k));background:rgba(255,169,223,.08);border:1px dashed rgba(255,169,223,.45);font-size:max(15px,calc(18px*var(--k)));line-height:1.55;text-align:right;color:#F3DCE9}
+.pr-must b{color:#fff}
+.pr-now{margin-top:calc(34px*var(--k));font-size:max(17px,calc(22px*var(--k)));line-height:1.5;font-weight:600;color:#fff}
+.pr-now b{display:block;font-size:calc(26px*var(--k));font-weight:900;margin-bottom:calc(6px*var(--k))}
+.todo-d{display:inline-block;border:2px dashed var(--glow);border-radius:calc(10px*var(--k));padding:0 calc(8px*var(--k));font-size:max(13px,calc(15px*var(--k)));font-weight:800;color:var(--glow);vertical-align:middle;line-height:1.6}
+
+.pr-form{margin:calc(26px*var(--k)) auto 0;padding:calc(26px*var(--k)) calc(18px*var(--k)) calc(22px*var(--k));border-radius:calc(26px*var(--k));background:var(--pearl);color:#2A0E1E;box-shadow:0 calc(24px*var(--k)) calc(60px*var(--k)) rgba(0,0,0,.5),0 0 0 calc(4px*var(--k)) rgba(255,67,181,.25)}
+.pr-form h3{font-size:calc(25px*var(--k));font-weight:900;line-height:1.3;margin-bottom:calc(16px*var(--k));color:var(--plum)}
+.pr-form input{width:100%;height:calc(62px*var(--k));border-radius:calc(16px*var(--k));border:2px solid rgba(214,28,131,.3);background:#fff;padding:0 calc(18px*var(--k));font:inherit;font-size:max(16px,calc(20px*var(--k)));color:#2A0E1E;text-align:right}
+.pr-form .consent input{flex:none;width:calc(18px*var(--k));height:calc(18px*var(--k));margin:3px 0 0;padding:0;accent-color:var(--fuchsia)}
+.pr-form input:focus{outline:none;border-color:var(--fuchsia);box-shadow:0 0 0 calc(4px*var(--k)) rgba(255,67,181,.2)}
+.pr-form .cards{display:flex;justify-content:center;flex-wrap:nowrap;gap:calc(6px*var(--k));margin-top:calc(16px*var(--k))}
+.pr-form .cards img{flex:1 1 0;min-width:0;max-width:calc(58px*var(--k));height:calc(40px*var(--k));padding:calc(7px*var(--k)) calc(6px*var(--k));border-radius:calc(9px*var(--k));background:#fff;border:1px solid rgba(214,28,131,.18);object-fit:contain}
+.pr-form .cards img.sq{padding:3px calc(4px*var(--k))}
+.pr-form .cards.wallets{margin-top:calc(6px*var(--k))}
+.pr-form .cards.wallets img{max-width:calc(76px*var(--k))}
+.pr-form .chev{display:block;width:calc(34px*var(--k));height:calc(34px*var(--k));margin:calc(-6px*var(--k)) auto calc(12px*var(--k));fill:none;stroke:var(--fuchsia);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pr-form .consent{display:flex;gap:calc(9px*var(--k));align-items:flex-start;cursor:pointer;margin:calc(12px*var(--k)) 2px calc(16px*var(--k));font-size:max(13px,calc(14px*var(--k)));line-height:1.5;color:#7a5a6c;text-align:right}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:calc(12px*var(--k));width:100%;min-height:calc(72px*var(--k));border:0;border-radius:calc(20px*var(--k));cursor:pointer;font:inherit;font-size:calc(26px*var(--k));font-weight:900;color:#fff;background:linear-gradient(180deg,#ff5cc0,#d61c83);box-shadow:0 calc(7px*var(--k)) 0 #7a0f4b,0 calc(14px*var(--k)) calc(34px*var(--k)) rgba(214,28,131,.5);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(calc(6px*var(--k)));box-shadow:0 1px 0 #7a0f4b,0 calc(6px*var(--k)) calc(16px*var(--k)) rgba(214,28,131,.4)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);transform:translateX(120%);animation:shine 3.4s ease-in-out 1s infinite}
+.btn svg{width:calc(24px*var(--k));height:calc(24px*var(--k));fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(calc(-6px*var(--k)))}}
+.pr-rise{margin-top:calc(24px*var(--k));font-size:max(16px,calc(20px*var(--k)));font-weight:900;color:#fff}
+
+.pr-how{max-width:calc(640px*var(--k));margin:calc(56px*var(--k)) auto 0;text-align:right}
+.pr-how h3{text-align:center;font-size:clamp(calc(30px*var(--k)),calc(8vw*var(--k)),calc(44px*var(--k)));font-weight:900;color:#fff;margin-bottom:calc(22px*var(--k))}
+.pr-how ol{list-style:none;display:grid;gap:calc(14px*var(--k))}
+.pr-how li{display:flex;gap:calc(14px*var(--k));align-items:center;padding:calc(16px*var(--k)) calc(18px*var(--k));border-radius:calc(20px*var(--k));background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:max(16px,calc(20px*var(--k)));line-height:1.5;color:#F6E4EE}
+.pr-how li .n{flex:none;width:calc(44px*var(--k));height:calc(44px*var(--k));border-radius:50%;display:grid;place-items:center;font-size:max(17px,calc(22px*var(--k)));font-weight:900;color:#fff;background:linear-gradient(135deg,var(--plum),var(--fuchsia));box-shadow:0 0 calc(18px*var(--k)) rgba(255,67,181,.45)}
+.pr-how .note2{margin-top:calc(18px*var(--k));text-align:center;font-size:max(15px,calc(18px*var(--k)));color:var(--muted)}
+@media (min-width:900px){
+  .pr-card{padding:calc(56px*var(--k)) calc(56px*var(--k)) calc(48px*var(--k));max-width:calc(720px*var(--k))}
+  .pr-why p,.pr-today{font-size:max(17px,calc(24px*var(--k)))}
+  .pr-form{padding:calc(30px*var(--k)) calc(34px*var(--k)) calc(26px*var(--k))}
+  .pr-how{max-width:calc(720px*var(--k))}
+  .pr-how li{font-size:max(17px,calc(22px*var(--k)))}
+}
+
+.reveal p{margin-bottom:calc(28px*var(--k))}
+.reveal p b{color:#fff;font-weight:900}
+.reveal .decide{margin:calc(14px*var(--k)) 0 calc(64px*var(--k))}
+.reveal .dm{margin:calc(34px*var(--k)) auto calc(60px*var(--k))}
+.reveal .born{margin-top:calc(96px*var(--k))}
+.reveal .mock{margin-top:calc(44px*var(--k));margin-bottom:calc(40px*var(--k))}
+.reveal .copyline{margin-top:calc(40px*var(--k))!important;margin-bottom:calc(10px*var(--k))}
+.reveal .benefits{margin-top:calc(40px*var(--k));gap:calc(20px*var(--k))}
+.reveal .end{margin-top:calc(96px*var(--k))}
+
+.chip.ai{gap:calc(12px*var(--k));padding:calc(12px*var(--k)) calc(18px*var(--k)) calc(12px*var(--k)) calc(20px*var(--k));align-items:center}
+.bot{flex:none;width:calc(86px*var(--k));height:calc(44px*var(--k));overflow:visible;filter:drop-shadow(0 0 calc(6px*var(--k)) rgba(217,119,87,.35))}
+.bot .bot-b{animation:botbob 1.1s steps(2) infinite}
+.bot .eye{transform-box:fill-box;transform-origin:center;animation:blink 3.4s infinite}
+.bot .arm{animation:type 1.05s steps(1) infinite}
+.bot .glow{fill:#FFA9DF;animation:screen 1.05s steps(1) infinite}
+@keyframes botbob{0%,100%{transform:translateY(0)}50%{transform:translateY(1px)}}
+@keyframes type{0%{transform:translateY(0)}12%{transform:translateY(2px)}24%{transform:translateY(0)}36%{transform:translateY(2px)}48%{transform:translateY(0)}55%{transform:translateY(2px)}62%{transform:translateY(0)}80%{transform:translateY(2px)}90%{transform:translateY(0)}}
+@keyframes screen{0%,48%{opacity:1}50%,70%{opacity:.25}72%,100%{opacity:1}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.ai-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.cc{margin-top:calc(5px*var(--k));font-family:ui-monospace,Consolas,monospace;font-size:max(13px,calc(13px*var(--k)));font-weight:600;color:#FFD3C2;letter-spacing:.02em;white-space:nowrap}
+.cc .spk{font-style:normal;color:#D97757;display:inline-block;width:1em;text-align:center}
+.cc-w{font-weight:600;color:#FFE4DA;transition:opacity .25s}
+
+.ben{font-size:max(17px,calc(24px*var(--k)));padding:calc(20px*var(--k)) calc(22px*var(--k));transition:background .45s,border-color .45s,box-shadow .45s}
+.ben svg{width:calc(34px*var(--k));height:calc(34px*var(--k));transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.ben.hot{background:rgba(255,255,255,.14);border-color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 calc(34px*var(--k)) rgba(255,255,255,.45)}
+.ben.hot svg{transform:scale(1.7)}
+@media (min-width:900px){
+  .said-no{font-size:calc(34px*var(--k))!important}
+  .truth{font-size:calc(32px*var(--k))!important;padding:calc(38px*var(--k)) calc(40px*var(--k))}
+  .offers{width:min(calc(1060px*var(--k)),92vw);margin-inline:calc(50% - min(calc(530px*var(--k)),46vw));grid-template-columns:repeat(6,1fr);gap:calc(26px*var(--k))}
+  .offers img{grid-column:span 2;margin:0!important}
+  .offers img:nth-child(4){grid-column:2/span 2}
+  .sales{gap:calc(20px*var(--k))}
+  .ben{font-size:calc(27px*var(--k))}
+  .reveal .benefits{max-width:calc(720px*var(--k))}
+  .reveal .decide{margin-bottom:calc(80px*var(--k))}
+}
+@media (max-width:600px){html{scrollbar-width:none}html::-webkit-scrollbar{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.w,.notif,.st{opacity:1;transform:none}}
+
+.fit{position:relative;background:var(--pearl);color:#2A0E1E;padding:calc(90px*var(--k)) 0 calc(100px*var(--k));text-align:center;--mk:rgba(255,67,181,.32)}
+.fit-title{font-size:clamp(calc(38px*var(--k)),calc(10vw*var(--k)),calc(62px*var(--k)));line-height:1.15;font-weight:900;color:var(--fuchsia);text-wrap:balance}
+.fit-title bdi{white-space:nowrap}
+.fit-sub{margin-top:calc(14px*var(--k));font-size:max(17px,calc(22px*var(--k)));font-weight:600;color:#6B4A5C;text-wrap:balance}
+.fit-box{max-width:calc(640px*var(--k));margin:calc(44px*var(--k)) auto 0;padding:calc(26px*var(--k)) calc(10px*var(--k)) calc(20px*var(--k));border-radius:calc(26px*var(--k));text-align:right}
+@media (max-width:899px){.fit-box{margin-inline:calc(-8px*var(--k))}}
+@media (max-width:380px){.fit-box li{font-size:max(15px,calc(17px*var(--k)))}}
+.fit-box h3{text-align:center;font-size:clamp(calc(26px*var(--k)),calc(7vw*var(--k)),calc(36px*var(--k)));font-weight:900;line-height:1.25;margin-bottom:calc(20px*var(--k))}
+.fit-box ul{list-style:none;display:grid;gap:calc(14px*var(--k))}
+.fit-box li{display:flex;gap:calc(8px*var(--k));align-items:flex-start;font-size:max(15px,calc(18px*var(--k)));line-height:1.45;font-weight:600;transition:opacity .6s var(--ease),color .6s var(--ease)}
+.fit-box li span{text-wrap:balance}
+.fit-box li svg{flex:none;width:calc(28px*var(--k));height:calc(28px*var(--k));margin-top:0}
+.fit-box li path{fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .6s var(--ease)}
+.fit-box li.on path{stroke-dashoffset:0}
+.fit-no{background:#F3E6ED;border:1.5px dashed rgba(107,74,92,.35)}
+.fit-no h3{color:#6B4A5C}
+.fit-no li{color:#4A2E3E}
+.fit-no li circle{fill:#FFE3E8;stroke:#E5173F;stroke-width:2}
+.fit-no li path{stroke:#E5173F;stroke-width:3.4}
+.fit-no li svg{filter:drop-shadow(0 0 calc(6px*var(--k)) rgba(229,23,63,.35))}
+.fit-no li span{transition:opacity .6s var(--ease)}
+.fit-no li.on span{opacity:.72}
+.fit-stop{margin:calc(26px*var(--k)) auto 0;max-width:calc(640px*var(--k));font-size:max(17px,calc(22px*var(--k)));font-weight:800;color:#6B4A5C;text-wrap:balance}
+.fit-yes{margin-top:calc(40px*var(--k));background:linear-gradient(150deg,var(--plum),var(--ink));color:#F6E4EE;border:1.5px solid rgba(255,67,181,.45);box-shadow:0 calc(30px*var(--k)) calc(70px*var(--k)) rgba(65,13,48,.35),0 0 calc(50px*var(--k)) rgba(255,67,181,.18)}
+.fit-yes h3{color:var(--neon);text-shadow:0 0 calc(18px*var(--k)) rgba(255,67,181,.5)}
+.fit-yes li circle{fill:rgba(255,67,181,.15);stroke:var(--neon);stroke-width:1.5}
+.fit-yes li path{stroke:#fff}
+.fit-yes li{padding:calc(9px*var(--k)) calc(8px*var(--k));border-radius:calc(18px*var(--k));border:1.5px solid transparent;transition:border-color .5s,box-shadow .5s,background .5s}
+@media (min-width:900px) and (max-width:1023px){.fit-box.fit-yes li{font-size:max(17px,calc(22px*var(--k)))}}
+.fit-yes li.on{border-color:rgba(255,67,181,.6);background:rgba(255,67,181,.08);box-shadow:0 0 calc(22px*var(--k)) rgba(255,67,181,.25)}
+.fit-yes li.on circle{fill:var(--neon)}
+.fit-end{margin:calc(40px*var(--k)) auto calc(26px*var(--k));font-size:clamp(calc(34px*var(--k)),calc(9vw*var(--k)),calc(54px*var(--k)));line-height:1.2;font-weight:900;color:#2A0E1E}
+.fit .btn{max-width:calc(640px*var(--k));margin:0 auto;text-decoration:none}
+@media (min-width:900px){
+  .fit-box{max-width:none;padding:calc(38px*var(--k)) calc(34px*var(--k)) calc(34px*var(--k))}
+  .fit-yes{padding-inline:calc(18px*var(--k))}
+  .fit-box li{font-size:max(17px,calc(24px*var(--k)));gap:calc(14px*var(--k))}
+  .fit-box li span{white-space:nowrap}
+  .fit-box li svg{width:calc(34px*var(--k));height:calc(34px*var(--k))}
+  .fit-yes li{padding:calc(12px*var(--k)) calc(12px*var(--k))}
+  .fit .btn{max-width:calc(640px*var(--k))}
+  .fit-sub,.fit-stop{font-size:max(17px,calc(24px*var(--k)))}
+}
+
+.faq{background:linear-gradient(180deg,var(--wine),#1a0613);color:#F6E4EE;padding:calc(90px*var(--k)) 0 calc(100px*var(--k));--mk:rgba(214,28,131,.6)}
+.faq-title{text-align:center;font-size:clamp(calc(36px*var(--k)),calc(9.4vw*var(--k)),calc(58px*var(--k)));line-height:1.15;font-weight:900;color:#fff;text-wrap:balance}
+.faq-title .neon{color:var(--neon);text-shadow:0 0 calc(22px*var(--k)) rgba(255,67,181,.6)}
+.qa-list{max-width:calc(820px*var(--k));margin:calc(44px*var(--k)) auto 0;display:grid;gap:calc(12px*var(--k))}
+.qa{border-radius:calc(20px*var(--k));background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);transition:border-color .4s,background .4s,box-shadow .4s}
+.qa[open]{border-color:rgba(255,67,181,.55);background:rgba(255,67,181,.07);box-shadow:0 0 calc(30px*var(--k)) rgba(255,67,181,.15)}
+.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:calc(14px*var(--k));padding:calc(18px*var(--k)) calc(18px*var(--k));font-size:max(16px,calc(20px*var(--k)));font-weight:800;line-height:1.4;color:#fff;text-wrap:balance}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{position:relative;flex:none;width:calc(30px*var(--k));height:calc(30px*var(--k));border-radius:50%;border:1.5px solid var(--neon);box-shadow:0 0 calc(10px*var(--k)) rgba(255,67,181,.4)}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;top:50%;left:50%;width:calc(12px*var(--k));height:2.4px;margin:-1.2px 0 0 calc(-6px*var(--k));border-radius:2px;background:var(--neon);transition:transform .35s var(--ease)}
+.qa summary i::after{transform:rotate(90deg)}
+.qa[open] summary i::after{transform:rotate(0)}
+.qa p{padding:0 calc(18px*var(--k)) calc(20px*var(--k));font-size:max(15px,calc(19px*var(--k)));line-height:1.6;color:#E9D3DF}
+.faq .btn{max-width:calc(640px*var(--k));margin:calc(44px*var(--k)) auto 0;text-decoration:none}
+@media (min-width:900px){
+  .qa summary{font-size:max(17px,calc(23px*var(--k)));padding:calc(22px*var(--k)) calc(26px*var(--k))}
+  .qa p{font-size:max(16px,calc(21px*var(--k)));padding:0 calc(26px*var(--k)) calc(24px*var(--k))}
+}
+
+.msg{background:var(--pearl);color:#2A0E1E;padding:calc(90px*var(--k)) 0 calc(100px*var(--k));--mk:rgba(255,67,181,.32)}
+.msg-title{text-align:center;font-size:clamp(calc(40px*var(--k)),calc(11vw*var(--k)),calc(66px*var(--k)));line-height:1.15;font-weight:900;color:#2A0E1E;text-wrap:balance}
+.msg-title .neon{color:var(--fuchsia)}
+.msg-open{font-size:1.25em;font-weight:900;color:#2A0E1E}
+.msg-body{max-width:calc(680px*var(--k));margin:calc(40px*var(--k)) auto 0;text-align:right}
+.msg-body p{font-size:max(16px,calc(21px*var(--k)));line-height:1.65;margin-bottom:calc(20px*var(--k));text-wrap:pretty}
+.msg-body .big{font-size:max(17px,calc(24px*var(--k)));font-weight:800;line-height:1.5}
+.msg-end{text-align:center;margin:calc(44px*var(--k)) auto calc(34px*var(--k));font-size:clamp(calc(30px*var(--k)),calc(8vw*var(--k)),calc(46px*var(--k)));line-height:1.25;font-weight:900;color:var(--fuchsia);text-wrap:balance}
+.msg-with{text-align:center;font-size:max(17px,calc(22px*var(--k)));font-weight:700;color:#6B4A5C;margin-bottom:calc(30px*var(--k));text-wrap:balance}
+.msg .btn{max-width:calc(640px*var(--k));margin:0 auto;text-decoration:none}
+@media (min-width:900px){
+  .msg-body p{font-size:max(17px,calc(23px*var(--k)))}
+  .msg-body .big{font-size:calc(27px*var(--k))}
+  .msg-with{font-size:max(17px,calc(24px*var(--k)))}
+}
+
+.vs{background:linear-gradient(180deg,var(--ink),var(--wine));color:#F6E4EE;padding:calc(90px*var(--k)) 0 calc(100px*var(--k));text-align:center;--mk:rgba(214,28,131,.6)}
+.vs-title{font-size:clamp(calc(36px*var(--k)),calc(9.6vw*var(--k)),calc(60px*var(--k)));line-height:1.15;font-weight:900;color:#fff;text-wrap:balance}
+.vs-title .neon{color:var(--neon);text-shadow:0 0 calc(22px*var(--k)) rgba(255,67,181,.6)}
+.vs-list{max-width:calc(700px*var(--k));margin:calc(44px*var(--k)) auto 0;display:grid;gap:calc(22px*var(--k));text-align:right}
+.vs-card{border-radius:calc(24px*var(--k));padding:calc(26px*var(--k)) calc(22px*var(--k)) calc(22px*var(--k))}
+.vs-card h3{font-size:clamp(calc(24px*var(--k)),calc(6.4vw*var(--k)),calc(32px*var(--k)));font-weight:900;line-height:1.25;margin-bottom:calc(14px*var(--k));text-wrap:balance}
+.vs-card p{font-size:max(16px,calc(20px*var(--k)));line-height:1.6;margin-bottom:calc(6px*var(--k))}
+.vs-sum{margin-top:calc(16px*var(--k));padding-top:calc(14px*var(--k));border-top:1.5px dashed currentColor;display:grid;gap:calc(6px*var(--k))}
+.vs-sum p{margin:0;font-size:max(15px,calc(19px*var(--k)))}
+.vs-sum b{font-weight:900}
+.vs-wait{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.12);color:#BFA6B4}
+.vs-wait h3{color:#D9C6D0}
+.vs-own{background:linear-gradient(150deg,var(--plum),#2b0a20);border:1.5px solid rgba(255,67,181,.55);color:#F6E4EE;box-shadow:0 0 calc(40px*var(--k)) rgba(255,67,181,.18)}
+.vs-own h3{color:var(--neon);text-shadow:0 0 calc(16px*var(--k)) rgba(255,67,181,.45)}
+.vs-own .vs-sum{color:var(--glow)}
+.vs-jump{margin:calc(56px*var(--k)) auto 0;font-size:clamp(calc(28px*var(--k)),calc(7.6vw*var(--k)),calc(44px*var(--k)));line-height:1.25;font-weight:900;color:#fff;text-wrap:balance}
+.vs-year{max-width:calc(700px*var(--k));margin:calc(30px*var(--k)) auto 0;display:grid;gap:calc(16px*var(--k));text-align:right}
+.vs-year .vs-card p{font-size:max(16px,calc(21px*var(--k)))}
+.vs-end{max-width:calc(760px*var(--k));margin:calc(54px*var(--k)) auto 0;font-size:clamp(calc(26px*var(--k)),calc(7vw*var(--k)),calc(40px*var(--k)));line-height:1.3;font-weight:900;color:#fff;text-wrap:balance}
+.vs-go{margin:calc(30px*var(--k)) auto calc(26px*var(--k));font-size:max(17px,calc(22px*var(--k)));font-weight:700;color:var(--glow)}
+.vs .btn{max-width:calc(640px*var(--k));margin:0 auto;text-decoration:none}
+@media (min-width:900px){
+  .vs .wrap{width:min(100% - calc(80px*var(--k)),calc(1080px*var(--k)))}
+  .vs-list,.vs-year{max-width:none;grid-template-columns:1fr 1fr;gap:calc(24px*var(--k))}
+  .vs-card{padding:calc(32px*var(--k)) calc(30px*var(--k)) calc(28px*var(--k))}
+  .vs-card p{font-size:max(17px,calc(22px*var(--k)))}
+  .vs-sum p{font-size:max(16px,calc(21px*var(--k)))}
+  .vs-go{font-size:max(17px,calc(24px*var(--k)))}
+}
+.parts-sub{text-align:center;margin:calc(-36px*var(--k)) auto calc(48px*var(--k));font-size:max(17px,calc(22px*var(--k)));font-weight:700;color:var(--glow);text-wrap:balance}
+.parts-end{text-align:center;max-width:calc(760px*var(--k));margin:calc(60px*var(--k)) auto 0;font-size:clamp(calc(26px*var(--k)),calc(7vw*var(--k)),calc(40px*var(--k)));line-height:1.35;font-weight:900;color:#fff;text-wrap:balance;--mk:rgba(214,28,131,.6)}
+.lap{position:relative;justify-self:center;width:min(100% + calc(24px*var(--k)),calc(420px*var(--k)))}
+.lap img{width:100%;filter:drop-shadow(0 calc(14px*var(--k)) calc(18px*var(--k)) rgba(65,13,48,.22))}
+.part .pline{font-size:max(17px,calc(23px*var(--k)))}
+.pval .was b,.pval .incl{font-size:max(17px,calc(24px*var(--k)))}
+@media (min-width:900px){.part li{font-size:max(16px,calc(20px*var(--k)))}.part .learn{font-size:max(17px,calc(22px*var(--k)))}.part .pline{font-size:calc(25px*var(--k))}.pval .was b,.pval .incl{font-size:calc(26px*var(--k))}.lap{width:100%}}
+@media (max-width:899px){.part .pill{position:relative;top:auto;left:auto;transform:none;justify-self:center;width:auto;max-width:100%;min-width:0;margin-top:calc(-62px*var(--k));margin-bottom:calc(14px*var(--k));font-size:max(16px,calc(20px*var(--k)));padding:calc(9px*var(--k)) calc(20px*var(--k));text-align:center;text-wrap:balance}}
+.st > span:last-child{text-align:right;text-wrap:pretty}
+.how-end{margin:calc(40px*var(--k)) auto 0;text-align:center;max-width:calc(720px*var(--k));font-size:clamp(calc(24px*var(--k)),calc(6.4vw*var(--k)),calc(34px*var(--k)));line-height:1.4;font-weight:800;color:#2A0E1E;text-wrap:balance}
+
+.btn.mid{max-width:calc(640px*var(--k));margin:calc(44px*var(--k)) auto;text-decoration:none}
+.btn.float{position:fixed;z-index:80;right:0;left:0;bottom:calc(calc(16px*var(--k)) + env(safe-area-inset-bottom));width:min(100% - calc(48px*var(--k)),calc(380px*var(--k)));min-height:calc(58px*var(--k));margin:0 auto;border-radius:calc(18px*var(--k));font-size:max(17px,calc(22px*var(--k)));text-decoration:none;box-shadow:0 calc(5px*var(--k)) 0 #7a0f4b,0 calc(12px*var(--k)) calc(30px*var(--k)) rgba(22,8,16,.55);opacity:0;visibility:hidden;transform:translateY(calc(24px*var(--k)));transition:opacity .25s,transform .25s,visibility .25s}
+.btn.float.show{opacity:1;visibility:visible;transform:none}
+.btn.float.show:active{transform:translateY(calc(4px*var(--k)))}
+@media (max-width:767px){.btn.float{width:calc(220px*var(--k));min-height:calc(48px*var(--k));border-radius:calc(15px*var(--k));font-size:max(15px,calc(18px*var(--k)));gap:calc(8px*var(--k));bottom:calc(calc(12px*var(--k)) + env(safe-area-inset-bottom));box-shadow:0 calc(4px*var(--k)) 0 #7a0f4b,0 calc(8px*var(--k)) calc(22px*var(--k)) rgba(22,8,16,.5)}.btn.float svg{width:calc(18px*var(--k));height:calc(18px*var(--k))}}
+
+:root{--k:1}
+@media (max-width:767px){
+  :root{--k:.74}
+  .wrap{width:min(100% - 40px,760px)}
+  .pr-form input[type=email]{font-size:16px;height:50px}
+  .btn{min-height:54px;font-size:19px}
+  .btn.mid,.fit .btn,.faq .btn,.msg .btn,.vs .btn{width:min(100%,290px)}
+  .btn.float{min-height:44px;width:180px;font-size:16px}
+  .pr-big b{font-size:64px}.pr-big small{font-size:28px}
+  .logo-stage{width:250px}.logo-big{width:260px}
+  .hero-pola{width:210px;margin-inline:auto}
+  .proof-phone{width:170px;margin-inline:auto}.v-img{width:190px;margin-inline:auto}
+  .offers{width:215px;gap:12px}
+  .buyer{width:165px;border-radius:14px}.buyers{gap:14px;padding-block:14px 22px}
+  .lap{width:265px}.mock img{width:86%}
+  p,li span,summary{text-wrap:pretty}
+  .lie,.lie *,.verdict,.verdict *,.dark p[class],.reveal p,.reveal .chip,.turn p[class],.lies p,.bonuses .wrap>p,.ben span,.vs-card p{text-wrap:balance}
+}
+</style>
+<meta property="og:title" content="SELF MADE AI · עדי עזרא">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://links.adiiiezra.co.il/self-made-ai/">
+<meta property="og:image" content="https://links.adiiiezra.co.il/self-made-ai/img/mockup.webp">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','960288163443597');
+fbq('init','2158428955066972');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'SELF MADE AI',content_ids:['self-made-ai'],content_type:'product',value:597,currency:'ILS'});
+</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<section class="hero">
+  <div class="sky"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="skyline"></div></div>
+  <div class="wrap">
+    <p class="pre rv">אחרי <b class="hot">מיליוני צפיות</b><br>שלא הכניסו לה שקל אחד,<br>ומעל <b class="hot">400 רכישות</b><br>של הקורסים שבנתה,
+      <span class="last">עדי עזרא גאה להציג:</span></p>
+    <div class="logo-stage rv"><img src="img/logo.webp" alt="SELF MADE AI"></div>
+    <p class="tagline rv">מעמוד תוכן לעסק ראשון</p>
+
+    <div class="rv"><span class="kicker">מוצר משלך במקום לחכות <span class="nb">לשיתוף פעולה:</span></span></div>
+    <h1 class="h1" data-words>התוכנית <span class="neon">היחידה בישראל</span> שמלמדת יוצרות תוכן של אוכל לבנות מהעמוד עסק ראשון</h1>
+    <span class="h1 days rv">תוך 30 יום</span>
+
+    <div class="evenif">
+      <span class="rv"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg>גם אם אף פעם לא מכרת כלום,</span>
+      <span class="rv"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg>גם אם את לא טכנולוגית,</span>
+      <span class="rv"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg>ושום שיתוף פעולה עוד לא הגיע אלייך</span>
+    </div>
+
+    <div class="hero-pola rv">
+      <div class="polaroid big"><span class="tape"></span><img src="img/adi-selfie-laptop.webp" alt="עדי עזרא ליד המחשב הנייד"><span class="cap">עדי עזרא</span></div>
+    </div>
+  </div>
+  <div class="hero-end"></div>
+  <div class="floor"><i></i></div>
+</section>
+
+
+<section class="letter sheet">
+  <div class="wrap body">
+    <div class="mail rv">
+      <dl>
+        <div class="row"><dt>מהמטבח של:</dt><dd>עדי עזרא</dd></div>
+        <div class="row"><dt>הנושא:</dt><dd>מוצר משלך במקום לחכות לשיתופי פעולה - תוך 30 יום.</dd></div>
+      </dl>
+    </div>
+
+    <p class="lead rv">היי, אם את עדיין לא מכירה אותי - קוראים לי עדי עזרא, יוצרת קינוחים פשוטים, עם קהילה של <b class="marker">מעל 13,500 עוקבות ברשתות.</b></p>
+
+    <div class="proof-phone rv">
+      <img src="img/profile.webp" alt="הפרופיל של עדי באינסטגרם">
+      <svg viewBox="0 0 100 217.4">
+        <ellipse class="draw" pathLength="1" cx="54.7" cy="40.2" rx="15" ry="7.4" transform="rotate(-4 54.7 40.2)"/>
+        <path class="draw d2" pathLength="1" d="M93 76 C 88 64, 80 55, 67.4 47.4 M 73.6 47.6 L 67.4 47.4 L 70.2 53"/>
+      </svg>
+    </div>
+
+    <p class="rv">באוקטובר האחרון הוצאתי קורס דיגיטלי קצר, ואחריו עוד שניים. ומאז - הקורסים שלי נמכרים. <b class="marker">בלי שיתופי פעולה.</b></p>
+
+    <p class="rv big" style="margin-top:calc(34px*var(--k))">בזמן שכל זה קרה… שמתי לב למשהו שהפתיע אותי מאוד:</p>
+    <div class="quote rv"><p data-words>רוב יוצרות התוכן שאני רואה באינסטגרם עובדות קשה על כל סרטון - <span class="neon">ולא מרוויחות כמעט כלום משיתופי פעולה</span></p></div>
+
+    <p class="rv">הן מצלמות כל יום, עורכות עד מאוחר, עונות לתגובות ושולחות מתכונים בהודעות. מקבלות צפיות, שמירות ו"מתכון!" בתגובות.</p>
+    <p class="rv">וכששיתוף פעולה כבר מגיע - הוא בדרך כלל <b class="marker">מוצר במתנה, או כמה מאות שקלים בודדים,</b> תמורת ריל, סטוריז ושעות של צילום ועריכה.</p>
+    <p class="rv">ובסוף החודש, החשבון פשוט לא משתלם. והחלום על הכנסה משלהן, על עסק משלהן, מחכה עוד חודש לשיתוף הפעולה הבא.</p>
+  </div>
+</section>
+
+
+<section class="dark">
+  <span class="glowline"></span>
+  <div class="wrap">
+    <span class="hook rv" style="margin-top:0">למרות שזה מאוד הפתיע אותי, אני יכולה להבין. כי גם אני הייתי שם.</span>
+    <p class="rv">בפברואר השנה פתחתי את העמוד שלי, וכל מה שחלמתי עליו היה שיתופי פעולה. הסרטונים התחילו להגיע למיליוני צפיות, והעוקבות הגיעו.</p>
+
+    <div class="versus">
+      <div class="v-img rv">
+        <img src="img/views.webp" alt="סרטון של עדי עם 1.2 מיליון צפיות">
+        <svg viewBox="0 0 100 135.4" preserveAspectRatio="none"><ellipse class="draw" style="--len:700" cx="20" cy="123.5" rx="16" ry="7.5"/></svg>
+      </div>
+      <div class="scoreboard">
+        <div class="score rv"><span class="n"><span data-count="1.2" data-dec="1">0</span>M</span><span class="l">צפיות בסרטון אחד</span></div>
+        <div class="score zero rv"><span class="n">0 ₪</span><span class="l">ההכנסה ממנו</span></div>
+      </div>
+    </div>
+    <p class="punch rv">סרטון אחד שלי עבר <span class="nb">1.2 מיליון</span> צפיות.<br>ההכנסה ממנו: <span class="marker nb">אפס שקלים.</span></p>
+
+    <p class="rv">והצעות לשיתופי פעולה דווקא הגיעו. רק שכולן נראו ככה:</p>
+    <div class="offers">
+      <img src="img/collab-n4.webp" alt="הצעה לשיתוף פעולה - מיקסר במתנה תמורת רילס וסטוריז כל חודש">
+      <img src="img/collab-n6.webp" alt="הצעה לשיתוף פעולה - תוכן עם מיקסר תמורת עמלה ממכירות">
+      <img src="img/collab-n3.webp" alt="הצעה לשיתוף פעולה - מארז חג במתנה תמורת סטורי או ריל">
+      <img src="img/collab-n2.webp" alt="הצעה לשיתוף פעולה - קמפיין עם מותג שוקולד">
+      <img src="img/collab-n5.webp" alt="הצעה לשיתוף פעולה - סרטון UGC לקמפיינים ממומנים">
+    </div>
+    <p class="rv">את יכולה לראות בעצמך - <b>מוצר במתנה, מול ימים של צילום, עריכה ופרסום.</b></p>
+    <p class="said-no rv">זה פשוט לא משתלם מול מה שאני משקיעה.<br>אז אמרתי <span class="marker full">לא</span> לכולן.</p>
+    <p class="rv">במקום זה, שלחתי בעצמי הצעות בתשלום לעשרות חברות אוכל.</p>
+    <p class="truth rv">ושם הבנתי משהו שאף אחד לא אומר בקול: <b>שיתופי הפעולה שבאמת מכניסים כסף שמורים ליוצרות הכי גדולות בארץ.</b></p>
+  </div>
+</section>
+
+
+<section class="lies">
+  <div class="wrap">
+    <p class="intro rv">כל פעם מחדש <span class="marker full">גיליתי שאמרו לנו דברים שפשוט לא נכונים.</span></p>
+    <span class="lie rv"><span class="t">אמרו לנו שאם יהיו צפיות - הכסף כבר יגיע לבד.</span></span>
+    <span class="lie rv"><span class="t">אמרו לנו שהכסף נמצא בשיתופי פעולה.</span></span>
+    <span class="lie rv"><span class="t">ואמרו לנו שעל מתכונים אף אחת לא תשלם, כי הכול ממילא בחינם ברשת.</span></span>
+    <div class="verdict">
+      <p class="small rv">זה קטע הזוי, אבל…</p>
+      <p class="huge" data-words>אף אחד לא מלמד אותך <span class="neon">להרוויח מהדבר שאת כבר עושה כל יום</span></p>
+    </div>
+  </div>
+</section>
+
+
+<section class="turn sheet">
+  <div class="wrap">
+    <p class="opener rv">בתקופה ההיא הייתי בטוחה שהדרך היחידה להרוויח מהעמוד היא שיתופי פעולה.<br><span class="neonp">אבל מזל שטעיתי…</span></p>
+    <p class="rv">כי במקום לחכות, ניסיתי לבנות משהו משלי. ספר המתכונים הדיגיטלי שלי מכר בערך 20 עותקים - ונעצר. ועוד מוצר שהוצאתי נמכר פעם אחת בלבד!</p>
+    <p class="rv">ושם הבנתי מה עשיתי לא נכון: <b class="marker">סיבכתי הכול, וקפצתי מדבר לדבר.</b></p>
+    <p class="rv">אז עצרתי, ובניתי לעצמי שיטה. כללים ברורים, צעד אחרי צעד:</p>
+    <div class="path rv">
+      <span class="fill"></span>
+      <div class="step">רעיון אחד שהקהל שלי כבר רוצה</div>
+      <div class="step">הצעה שקשה לסרב לה</div>
+      <div class="step">קורס קצר ופשוט</div>
+      <div class="step">דף מכירה</div>
+      <div class="step">ופרסום שמביא אליו קונות</div>
+    </div>
+    <p class="rv">והפעם עבדתי רק לפיה, בלי לקפוץ לשום דבר אחר.</p>
+    <div class="result rv">
+      <span class="l">והתוצאה:</span>
+      <span class="n"><bdi dir="ltr">+<span data-count="400">0</span></bdi> רכישות</span>
+      <span class="l">של הקורסים שבניתי לפי השיטה שלי. והיום נמכרים מסביב לשעון</span>
+    </div>
+    <div class="sales">
+      <div class="notif"><img src="img/sale-1018.webp" alt="התראת מכירה מקארדקום ב-10:18 בבוקר"></div>
+      <div class="notif"><img src="img/sale-1501.webp" alt="התראת מכירה מקארדקום ב-15:01 בצהריים"></div>
+      <div class="notif"><img src="img/sale-1811.webp" alt="התראת מכירה מקארדקום ב-18:11 בערב"></div>
+      <div class="notif"><img src="img/sale-2248.webp" alt="התראת מכירה מקארדקום ב-22:48 בלילה"></div>
+      <div class="notif"><img src="img/sale-0323.webp?v=2" alt="התראת מכירה מקארדקום ב-03:23 בלילה"></div>
+    </div>
+    <p class="rv big center">ושם גיליתי דרך שמאפשרת לך להרוויח מהעמוד שלך - בלי לחכות <span class="nb">לשיתופי פעולה.</span></p>
+  </div>
+</section>
+
+
+<section class="reveal">
+  <div class="sky"><span class="orb o1"></span></div>
+  <div class="wrap">
+    <p class="simple rv">ואני מדברת על משהו פשוט:</p>
+    <p class="offer-line" data-words>מוצר דיגיטלי משלך, שהקהל שלך כבר מחכה לו.</p>
+    <p class="rv">ועכשיו, <b>עם בינה מלאכותית</b>, את <b>לא בונה אותו לבד:</b></p>
+    <div class="decide rv"><span class="chip">את מחליטה</span><span class="arrow">←</span><span class="chip ai"><svg class="bot" viewBox="24 24 74 38" shape-rendering="crispEdges" aria-hidden="true"><g class="lap" fill="#9A9A9A"><rect x="26" y="43" width="3" height="5"/><rect x="29" y="46" width="2" height="3"/><rect x="31" y="48" width="3" height="3"/><rect x="34" y="51" width="2" height="3"/><rect x="36" y="53" width="3" height="3"/><rect x="36" y="56" width="15" height="2"/><rect class="glow" x="27" y="44" width="1" height="3"/></g><g class="bot-b"><rect x="84" y="26" width="10" height="30" fill="#C0674D"/><rect x="54" y="26" width="30" height="27" fill="#DE7A5A"/><rect class="eye" x="54" y="33" width="5" height="5" fill="#141416"/><rect class="eye" x="74" y="33" width="5" height="5" fill="#141416"/><g class="arm"><rect x="44" y="41" width="10" height="10" fill="#DE7A5A"/><rect x="44" y="43" width="2" height="8" fill="#C0674D"/><rect x="44" y="51" width="10" height="2" fill="#C0674D"/></g></g><g fill="#DE7A5A"><rect class="leg l1" x="54" y="53" width="5" height="4"/><rect class="leg l1" x="56" y="57" width="5" height="4"/><rect class="leg l2" x="64" y="53" width="5" height="4"/><rect class="leg l2" x="66" y="57" width="5" height="4"/><rect class="leg l1" x="79" y="53" width="5" height="4"/><rect class="leg l1" x="81" y="57" width="5" height="4"/><rect class="leg l2" x="89" y="53" width="5" height="4"/><rect class="leg l2" x="91" y="57" width="5" height="4"/></g></svg><span class="ai-txt">וקלוד עושה בשבילך את העבודה<span class="cc" dir="ltr"><i class="spk">✻</i> <b class="cc-w">Manifesting…</b></span></span></span></div>
+
+    <p class="rv">תראי, יש היום כל כך הרבה יוצרות תוכן של אוכל מוכשרות, עם קהל ועם תוכן מעולה, <b>שתקועות בדיוק איפה שאני הייתי.</b> ושואלות את עצמן:</p>
+    <div class="dm rv">״איך אפשר בכלל להרוויח מהאינסטגרם?!״</div>
+
+    <p class="rv" style="margin-top:calc(44px*var(--k))">זאת בדיוק הנקודה שבה הבנתי שאני <span class="marker">חייבת להעביר את זה הלאה</span> - ליוצרות שעובדות כל כך קשה על התוכן, ומרוויחות ממנו הכי מעט.</p>
+    <div class="born">
+      <p class="pre2 rv">זאת הנקודה שבה יצרתי את התוכנית:</p>
+      <div class="logo-big rv"><span class="burst"></span><img src="img/logo.webp" alt="SELF MADE AI"></div>
+    </div>
+    <div class="mock rv"><img src="img/mockup.webp?v=2" alt="SELF MADE AI - הקורס על כל המכשירים"></div>
+    <p class="rv">תוכנית דיגיטלית שבנויה בדיוק על הדרך שעשיתי, צעד אחרי צעד - <b>עם קלוד לצידך בכל שלב</b> - כדי שגם לך יהיה <b>מוצר משלך, שמכניס כסף משלך.</b></p>
+    <p class="copyline rv"><span class="marker full">ואחרי שעשית את זה פעם אחת - תוכלי לשכפל את זה שוב ושוב, לכל מוצר חדש בעסק שלך.</span></p>
+
+    <p class="rv" style="margin-top:calc(40px*var(--k))">כי מוצר משלך יכול להיות:</p>
+    <div class="benefits">
+      <div class="ben rv"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M8.5 14.5l3.8 3.8 7.4-8"/></svg><span><b>משכורת לעצמך</b>, או השלמת הכנסה.</span></div>
+      <div class="ben rv"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M8.5 14.5l3.8 3.8 7.4-8"/></svg><span><b>סוף סוף עסק משלך</b> - ואת הבוסית של עצמך.</span></div>
+      <div class="ben rv"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M8.5 14.5l3.8 3.8 7.4-8"/></svg><span><b>עבודה מהמחשב</b> - מהבית, מבית קפה, ואפילו מחופשה בחו״ל.</span></div>
+      <div class="ben rv"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M8.5 14.5l3.8 3.8 7.4-8"/></svg><span><b>הכנסה שלא תלויה במיקום</b> - ולא באף שיתוף פעולה.</span></div>
+    </div>
+    <p class="rv copyline">ועל הדרך, העמוד שלך מפסיק להיות עבודה בחינם - <span class="marker full">ומתחיל להיות עסק.</span></p>
+
+    <div class="end">
+      <p class="soft rv">ואם גם את רוצה את זה -<br>אני רוצה לתת לך את ההזדמנות להצטרף לתוכנית שלי, <b class="nb sma">SELF MADE AI</b>.</p>
+      <a class="btn mid rv" id="cta1" href="#price">עדי, אני בפנים!<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <p class="soft rv" style="color:var(--muted)">למקרה שלא אמרתי לך…</p>
+      <h2 class="end-title" data-words>ככה באמת מרוויחים מעמוד אוכל - <span class="neon" style="white-space:nowrap">עם מוצר משלך:</span></h2>
+      <div class="down rv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="how sheet">
+  <div class="wrap">
+    <h2 class="how-title" data-words>ככה זה עובד:</h2>
+    <ol class="steps">
+      <li class="st"><span class="num">1</span><span><b>תגלי איזה מוצר דיגיטלי הקהל שלך באמת ירצה לקנות</b> - על בסיס התוכן שאת כבר יוצרת והידע שכבר <span class="nb">יש לך.</span></span></li>
+      <li class="st"><span class="num">2</span><span><b>תבני את המוצר הדיגיטלי הראשון שלך בעזרת AI</b> - שלב אחר שלב, גם אם מעולם לא יצרת או <span class="nb">מכרת מוצר.</span></span></li>
+      <li class="st"><span class="num">3</span><span><b>תכיני את הקהל שלך לקראת ההשקה</b> - ותיצרי עניין, סקרנות וביקוש למוצר עוד לפני שהוא <span class="nb">יוצא לאוויר.</span></span></li>
+      <li class="st"><span class="num">4</span><span><b>תלמדי איך להפוך את העוקבות שלך ללקוחות משלמות</b> - באמצעות תהליך מכירה מסודר, בלי לחכות שמותגים <span class="nb">יפנו אלייך.</span></span></li>
+      <li class="st"><span class="num">5</span><span><b>תבני מערכת שמאפשרת לך למכור את אותו המוצר שוב ושוב</b> - בלי שתצטרכי ליצור מוצר חדש בכל פעם <span class="nb">שתרצי להרוויח.</span></span></li>
+      <li class="st top"><span class="num">6</span><span><b>תמשיכי ליצור את התוכן שאת אוהבת, אבל הפעם עם מודל עסקי מאחוריו</b> - כזה שמאפשר לך לקבל רכישות גם כשאת לא עובדת, לבנות הכנסה משלך וליהנות מהחופש לעבוד <span class="nb">מכל מקום.</span></span></li>
+    </ol>
+    <p class="how-end rv">בסופו של התהליך, העמוד שלך כבר לא יהיה רק מקום שבו את מעלה תוכן וצוברת <span class="nb">צפיות -</span> <span class="marker full">אלא עסק דיגיטלי משלך.</span></p>
+    <p class="bridge rv">אני מתרגשת להציג לך את ההזדמנות שתעזור לך להפוך את העמוד שלך <span class="marker nb">לכסף בחשבון -</span></p>
+    
+    <div class="buyers sales rv">
+      <div class="buyer"><img src="img/sales-1312.webp?v=4" alt="רשימת רכישות בקארדקום מ-13 בדצמבר"></div>
+      <div class="buyer"><img src="img/sales-1112.webp?v=4" alt="רשימת רכישות בקארדקום מ-11 בדצמבר"></div>
+      <div class="buyer"><img src="img/sales-2211.webp?v=4" alt="רשימת רכישות בקארדקום מ-22 בנובמבר"></div>
+    </div>
+    <a class="btn mid rv" id="cta2" href="#price">עדי, אני בפנים!<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div class="down rv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+  </div>
+</section>
+
+
+<section class="parts sheet">
+  <div class="wrap">
+    <h2 class="parts-title" data-words>הנה טעימה קטנה ממה שמחכה לך <span class="neon">בתוך הליווי:</span></h2>
+    <div class="part-list">
+      <article class="part rv">
+        <h3 class="pill">פרק 1: יוצאות לדרך</h3>
+        <div class="part-body">
+          <p class="pline">לפני שמתחילות לבנות, עושות היכרות: עם התוכנית, ועם קלוד - השותף שעובד איתך <span class="nb">לאורך הדרך.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לעבור את התוכנית בסדר הנכון, עד שהמוצר <span class="nb">שלך באוויר.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>מה קלוד קוד יכול <span class="nb">לעשות בשבילך.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להתקין אותו בעצמך, בלי <span class="nb">ידע טכני.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-1.webp" alt="מחשב נייד עם שער פרק 1" loading="lazy"></div>
+      </article>
+      <article class="part rv">
+        <h3 class="pill">פרק 2: מעמוד תוכן לעסק ראשון</h3>
+        <div class="part-body">
+          <p class="pline">בפרק הזה אני הולכת להראות לך איך אפשר להפוך את עמוד התוכן שכבר בנית לעסק משלך, גם בלי ניסיון קודם בעסקים ובלי לחכות שמותגים יציעו לך <span class="nb">שיתוף פעולה.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להפוך את התוכן שכבר קיים בעמוד <span class="nb">למודל עסקי.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להתחיל להרוויח מהקהל שכבר בנית, בלי לרדוף אחרי <span class="nb">עוד עוקבים.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לפתוח עסק ראשון ולהתחיל <span class="nb">לקבל תשלומים.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-2.webp" alt="מחשב נייד עם שער פרק 2" loading="lazy"></div>
+      </article>
+      <article class="part rv">
+        <h3 class="pill">פרק 3: מה הקהל שלך מוכן לשלם לך עליו?</h3>
+        <div class="part-body">
+          <p class="pline">במקום להשקיע שבועות ביצירת מוצר ולקוות שמישהו יקנה אותו, אני אראה לך איך לזהות הזדמנות עסקית מתוך הקהל שכבר מכיר אותך ואוהב את <span class="nb">התוכן שלך.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לזהות את הקהל שהכי קל <span class="nb">למכור לו.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לגלות מה הקהל שלך באמת <span class="nb">רוצה לקנות.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-3.webp" alt="מחשב נייד עם שער פרק 3" loading="lazy"></div>
+      </article>
+      <article class="part rv">
+        <h3 class="pill">פרק 4: רעיון אחד שהקהל שלך כבר רוצה</h3>
+        <div class="part-body">
+          <p class="pline">מכל הרעיונות האפשריים, כאן בוחרות אחד - זה שיש לו את הסיכוי הכי <span class="nb">טוב להימכר.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך למצוא רעיון למוצר דיגיטלי עם <span class="nb">פוטנציאל מכירה.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לבדוק את הרעיון לפני שמשקיעים זמן וכסף <span class="nb">בבנייה שלו.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לבדל את המוצר שלך מכל מה שכבר <span class="nb">קיים בשוק.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להפוך את היתרונות שלך לסיבות שבגללן אנשים ירצו לקנות <span class="nb">דווקא ממך.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-4.webp" alt="מחשב נייד עם שער פרק 4" loading="lazy"></div>
+      </article>
+      <article class="part rv">
+        <h3 class="pill">פרק 5: למה שיקנו דווקא ממך?</h3>
+        <div class="part-body">
+          <p class="pline">איך להפוך את הידע, הניסיון והתוכן שלך למוצר שאנשים ירצו להוציא עליו כסף - גם כשיש מתחרים וגם כשיש תוכן <span class="nb">בחינם באינטרנט.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לתמחר את המוצר <span class="nb">הראשון שלך.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לבנות הצעה שקשה <span class="nb">לסרב לה.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-5.webp" alt="מחשב נייד עם שער פרק 5" loading="lazy"></div>
+      </article>
+      <article class="part rv">
+        <h3 class="pill">פרק 6: מהידע שלך - לקורס</h3>
+        <div class="part-body">
+          <p class="pline">כאן מתכננות את המוצר עצמו: מה נכנס אליו ובאיזה סדר, כדי שהקונות שלך <span class="nb">יגיעו לתוצאה.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להפוך את הידע שלך למוצר שאפשר למכור <span class="nb">שוב ושוב.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לבנות את מבנה הקורס, מהשיעור הראשון <span class="nb">ועד האחרון.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להשתמש ב-AI כדי לחסוך שעות <span class="nb">של עבודה.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-6.webp" alt="מחשב נייד עם שער פרק 6" loading="lazy"></div>
+      </article>
+      <article class="part rv">
+        <h3 class="pill">פרק 7: המוצר הראשון שלך נולד</h3>
+        <div class="part-body">
+          <p class="pline">כאן הרעיון שלך הופך למוצר אמיתי. אני הולכת להראות לך איך לבנות מוצר דיגיטלי מקצועי בעזרת AI, בלי צוות הפקה, בלי ציוד יקר ובלי להסתבך <span class="nb">עם הטכנולוגיה.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לבנות, לצלם ולערוך את המוצר שלך <span class="nb">בצורה מקצועית.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להרגיש בנוח <span class="nb">מול המצלמה.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-7.webp" alt="מחשב נייד עם שער פרק 7" loading="lazy"></div>
+      </article>
+      <article class="part rv">
+        <h3 class="pill">פרק 8: השיעורים מקבלים גימור</h3>
+        <div class="part-body">
+          <p class="pline">אחרי הצילום מגיעה העריכה - וגם כאן את לא לבד, קלוד <span class="nb">עובד איתך.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>אילו חלקים חותכים, כדי שהשיעורים <span class="nb">ייראו מקצועיים.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לערוך את השיעורים <span class="nb">בעזרת AI.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-8.webp" alt="מחשב נייד עם שער פרק 8" loading="lazy"></div>
+      </article>
+      <article class="part rv">
+        <h3 class="pill">פרק 9: המוצר שלך מוכן לקונות</h3>
+        <div class="part-body">
+          <p class="pline">כאן הקורס עולה לפלטפורמה, ומקבל מקום מקצועי - כזה שהקונות שלך ייכנסו אליו וירגישו שקנו <span class="nb">משהו שווה.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להעלות את <span class="nb">הקורס לפלטפורמה.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להעניק למוצר שלך נראות וחוויית <span class="nb">לקוח מקצועית.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לקבל את פני הקונות שלך מהרגע הראשון, ולענות להן כשהן <span class="nb">צריכות עזרה.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-9.webp" alt="מחשב נייד עם שער פרק 9" loading="lazy"></div>
+      </article>
+      <article class="part rv">
+        <h3 class="pill">פרק 10: העסק שלך מוכר גם כשלא עובדים</h3>
+        <div class="part-body">
+          <p class="pline">בפרק הזה נקים את התשתית שתאפשר לעסק שלך לקבל הזמנות ותשלומים באופן אוטומטי, גם בזמן שממשיכים ליצור תוכן, לבלות או <span class="nb">לטייל בעולם.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לבנות דף מכירה מקצועי בלי לשלם אלפי שקלים <span class="nb">לבניית אתר.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להקים מערכת שמאפשרת ללקוחות לרכוש <span class="nb">בכל שעה.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להפוך את התשלום וקבלת המוצר <span class="nb">לתהליך אוטומטי.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להשתמש ב-AI כדי לבנות ולנהל את התשתיות של העסק <span class="nb">באופן עצמאי.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-10.webp" alt="מחשב נייד עם שער פרק 10" loading="lazy"></div>
+      </article>
+      <article class="part rv">
+        <h3 class="pill">פרק 11: לא תלויים יותר רק באלגוריתם</h3>
+        <div class="part-body">
+          <p class="pline">איך להגיע לאנשים חדשים ולהציע להם את המוצר שלך, בלי להיות תלויים רק בכמות הצפיות שהסרטון <span class="nb">הבא יקבל.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להשתמש בפרסום ממומן כדי להגיע <span class="nb">ללקוחות חדשים.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך ליצור מודעות שמיועדות למכירות ולא <span class="nb">רק לצפיות.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להקים ולנהל קמפיינים <span class="nb">בעזרת AI.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לדעת מה עובד, מה לא עובד ואיפה כדאי להשקיע <span class="nb">את הכסף.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-11.webp" alt="מחשב נייד עם שער פרק 11" loading="lazy"></div>
+      </article>
+      <article class="part rv">
+        <h3 class="pill">פרק 12: העסק שלך יוצא לעולם</h3>
+        <div class="part-body">
+          <p class="pline">אחרי שבנינו את המוצר ואת מערכת המכירות, הגיע הרגע להציג אותם לקהל. אני אראה לך איך אני משיקה את המוצרים שלי ואיך אפשר ליצור ביקוש עוד לפני <span class="nb">פתיחת המכירה.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לגרום לקהל לחכות למוצר שלך עוד לפני <span class="nb">שהוא יוצא.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להפוך את יום ההשקה <span class="nb">להזדמנות מכירה.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להפוך עוקבים שכבר מכירים אותך <span class="nb">ללקוחות משלמים.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להמשיך למכור גם אחרי שההתלהבות הראשונית <span class="nb">מההשקה יורדת.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-12.webp" alt="מחשב נייד עם שער פרק 12" loading="lazy"></div>
+      </article>
+      <article class="part rv">
+        <h3 class="pill">פרק 13: זה העסק שלך - וזאת רק ההתחלה</h3>
+        <div class="part-body">
+          <p class="pline">המטרה שלי היא לא רק לעזור לך להוציא מוצר אחד לאוויר, אלא לתת לך את הידע והכלים להמשיך לבנות ולפתח עסק משלך גם אחרי שהליווי <span class="nb">שלנו מסתיים.</span></p>
+          <p class="learn"><span class="marker">בפרק הזה נלמד:</span></p>
+          <ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להמשיך לפתח את העסק אחרי <span class="nb">ההשקה הראשונה.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך לזהות הזדמנויות למוצרים <span class="nb">דיגיטליים נוספים.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להשתמש בתשתיות ובכלים שכבר בנינו כדי להרחיב את <span class="nb">הפעילות העסקית.</span></span></li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg><span>איך להמשיך ליצור את התוכן שאוהבים, ובמקביל לבנות ממנו <span class="nb">הכנסה עצמאית.</span></span></li></ul>
+        </div>
+        <div class="lap"><img src="img/chapter-13.webp" alt="מחשב נייד עם שער פרק 13" loading="lazy"></div>
+      </article>
+    </div>
+    <p class="parts-end rv">כי המטרה של הליווי היא לא לסיים עוד קורס.<br><span class="marker full">המטרה היא להפוך את עמוד התוכן שלך לעסק הראשון שלך.</span></p>
+    <a class="btn mid rv" id="cta3" href="#price">עדי, אני בפנים!<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+  </div>
+</section>
+
+
+<section class="bonuses sheet">
+  <div class="wrap">
+    <h2 class="bn-title" data-words>אבל זה לא הכול...</h2>
+    <p class="bn-sub rv"><b>בהצטרפות לתוכנית הליווי מחכים לך גם 4 בונוסים שיעזרו לך להקים את העסק הראשון שלך מהר יותר, <span class="marker">לחסוך בהוצאות</span> ולהמשיך לפתח אותו גם אחרי שהליווי מסתיים.</b></p>
+    <div class="bn-list">
+      <article class="bonus rv">
+        <span class="bn-n">בונוס 01</span>
+        <h3>בונוס המהירות - פגישת ליווי אישית נוספת איתי</h3>
+        <p>המוצר הראשון שלך באוויר כבר במהלך החודש הראשון?</p>
+        <p>פגישת ליווי אישית נוספת איתי במתנה, שבה נבחן את ביצועי העסק, המכירות הראשונות והפרסום הממומן, ונבין יחד איך ממשיכים מכאן.</p>
+        <p class="saves">כי המטרה שלי היא לא רק להעביר ידע, אלא לראות את העסק שלך יוצא לדרך.</p>
+        <div class="val"><span class="was">שווי <b>500 ₪</b></span><span class="free">בשבילך: <span>בחינם!</span></span></div>
+      </article>
+      <article class="bonus rv">
+        <span class="bn-n">בונוס 02</span>
+        <h3>בונה דפי המכירה האישי של העסק שלך - מבוסס AI</h3>
+        <p>תקבלו את סביבת העבודה החכמה שלי עם <bdi>Claude Code</bdi>, כולל הכלי הייחודי שלי לבניית דפי מכירה.</p>
+        <p>לא מדובר בעוד צ'אט שנותן רעיונות, אלא בכלי שיודע לכתוב, לעצב ולבנות דפי מכירה שלמים בהתאמה לעסק ולמוצר שלכם, בלי צורך בידע בתכנות או בעיצוב.</p>
+        <p>והחלק הכי טוב? בכל פעם שיש מוצר חדש, מבצע חדש או צורך בשינוי באתר - אפשר להשתמש בו מחדש.</p>
+        <p class="saves">מתקינים פעם אחת, משתמשים שוב ושוב וחוסכים בהוצאות על בניית דפי מכירה גם הרבה אחרי שהליווי מסתיים.</p>
+        <div class="val"><span class="was">שווי <b>1,500 ₪</b></span><span class="free">בשבילך: <span>בחינם!</span></span></div>
+      </article>
+      <article class="bonus rv">
+        <span class="bn-n">בונוס 03</span>
+        <h3>ספריית המוקאפים המקצועית של העסק</h3>
+        <p>ספרייה של מוקאפים מוכנים לשימוש, להצגה מקצועית של קורסים, ספרים דיגיטליים ומוצרים נוספים.</p>
+        <p>אפשר להשתמש בהם בדפי מכירה, במודעות ממומנות, בסטוריז ובהשקות של מוצרים עתידיים.</p>
+        <p class="saves">כי גם העסק הראשון שלך יכול להיראות כמו מותג מקצועי כבר מהיום הראשון.</p>
+        <div class="val"><span class="was">שווי <b>197 ₪</b></span><span class="free">בשבילך: <span>בחינם!</span></span></div>
+      </article>
+      <article class="bonus rv">
+        <span class="bn-n">בונוס 04</span>
+        <h3>בנק התבניות להקמת העסק</h3>
+        <p>תבניות מוכנות לשימוש ולהתאמה אישית, כולל תבנית תקנון המבוססת על התקנון של העסק שלי, שאפשר להתאים לפרטי העסק החדש ולבדוק מול איש מקצוע.</p>
+        <p>במקום להתחיל מדף ריק, לבזבז שעות על חיפושים ולהסתבך עם ניסוחים - מקבלים בסיס מוכן לעבודה.</p>
+        <p class="saves">פחות שעות של התעסקות, יותר זמן לבנות את העסק ולהתקדם למכירות.</p>
+        <div class="val"><span class="was">שווי <b>450 ₪</b></span><span class="free">בשבילך: <span>בחינם!</span></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="price sheet" id="price">
+  <div class="sky"><div class="orb o1"></div></div>
+  <div class="wrap">
+    <div class="pr-card rv">
+      <p class="pr-worth">השווי של כל מה שאת מקבלת:<b>5,991 ₪</b></p>
+      <p class="pr-reg rv">המחיר הרגיל של <bdi class="nb">SELF MADE AI</bdi>:<br><s>1,497 ₪</s></p>
+      <p class="pr-not" data-words>אבל זה לא המחיר שאת הולכת לשלם היום!</p>
+      <div class="pr-why rv">
+        <p>למרות שתסכימי איתי שמוצר משלך, שמוכר גם בזמן שאת ממשיכה ליצור תוכן, שווה לך הרבה יותר מזה…</p>
+        <p>ובכל זאת,</p>
+        <p>אני רוצה לראות עוד יוצרות עם מוצר משלהן באוויר, ולשמוע מהן איך היה.</p>
+        <p class="dec"><span class="marker">אז החלטתי לתת מחיר מיוחד ל-10 הנרשמות הראשונות בלבד:</span></p>
+      </div>
+      <p class="pr-today rv">זה אומר שאת מקבלת את כל התוכנית, 2 פגישות אישיות איתי בזום, וואטסאפ ישיר אליי וכל הבונוסים ב…</p>
+      <p class="pr-hurry rv">אבל את תצטרכי להזדרז… כי יש <b>10 מקומות בלבד</b>, ואז ההרשמה נסגרת.</p>
+      <p class="pr-yours rv">המחיר שלך הוא רק:</p>
+      <div class="pr-big rv"><b data-count="597">597</b><small>₪</small></div>
+      <p class="pr-pay rv">או 3 תשלומים קלילים של 199 ₪</p>
+      <p class="pr-now rv"><b>אז עכשיו…</b>תשאירי למטה את כתובת המייל,<br>משם תעברי לעמוד תשלום מאובטח, תמלאי פרטים ותאשרי - ומשם העמוד שלך מתחיל להפוך לעסק.</p>
+      <form class="pr-form rv" action="https://secure.cardcom.solutions/EA/EA5/3pq60MGyU6CRpsmFtemFA/PaymentSP" method="get" onsubmit="try{fbq('track','InitiateCheckout',{content_name:'SELF MADE AI',content_ids:['self-made-ai'],content_type:'product',value:597,currency:'ILS',num_items:1})}catch(e){}location.href=this.action;return false">
+        <h3>לאיזה מייל לשלוח את <bdi class="nb">SELF MADE AI</bdi>?</h3>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l6 6 6-6M6 12l6 6 6-6"/></svg>
+        <input type="email" required placeholder="המייל שלך" aria-label="המייל שלך">
+        <label class="consent"><input type="checkbox" required><span>אני מאשרת לקבל מעדי עזרא מיילים שיווקיים. אפשר לבטל בכל רגע, בלחיצה על הקישור שבתחתית כל מייל.</span></label>
+        <button class="btn" type="submit">עדי, אני בפנים!<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <div class="cards" aria-label="אפשר לשלם בכרטיסי אשראי"><img class="sq" src="img/cards/diners.png" alt="דיינרס"><img src="img/cards/cal.png" alt="כאל"><img class="sq" src="img/cards/isracard.png" alt="ישראכרט"><img class="sq" src="img/cards/amex.png" alt="אמריקן אקספרס"><img src="img/cards/mastercard.png" alt="מאסטרקארד"><img src="img/cards/visa.png" alt="ויזה"></div>
+        <div class="cards wallets" aria-label="אפשר לשלם גם בביט, Apple Pay ו-Google Pay"><img src="img/cards/bit.svg" alt="ביט"><img src="img/cards/applepay.svg" alt="Apple Pay"><img src="img/cards/googlepay.svg" alt="Google Pay"></div>
+      </form>
+    </div>
+    <div class="pr-how rv">
+      <h3>ככה זה עובד:</h3>
+      <ol>
+        <li><span class="n">1</span><span>את מכניסה את המייל שלך בטופס.</span></li>
+        <li><span class="n">2</span><span>את עוברת לדף תשלום מאובטח.</span></li>
+        <li><span class="n">3</span><span>מיד אחרי התשלום מגיע אלייך מייל עם הגישה לתוכנית.</span></li>
+        <li><span class="n">4</span><span>את מתחילה בשיעור הראשון, וקובעת איתי את שיחת הפתיחה.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+
+<section class="fit sheet" id="fit">
+  <div class="wrap">
+    <h2 class="fit-title" data-words><bdi>SELF MADE AI</bdi> היא לא לכולן.</h2>
+    <p class="fit-sub rv">ועדיף שתדעי את זה עכשיו, עוד לפני ההרשמה.</p>
+    <div class="fit-box fit-no rv">
+      <h3>זה לא בשבילך, אם את:</h3>
+      <ul>
+        <li><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M9.5 9.5l9 9M18.5 9.5l-9 9"/></svg><span>מצפה שהכסף יגיע לבד, בלי לבצע אף צעד</span></li>
+        <li><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M9.5 9.5l9 9M18.5 9.5l-9 9"/></svg><span>מעדיפה להמשיך לחכות שמישהו יציע לך שיתוף פעולה</span></li>
+        <li><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M9.5 9.5l9 9M18.5 9.5l-9 9"/></svg><span>אין לך זמן לעבוד על העסק בחודש הקרוב</span></li>
+        <li><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M9.5 9.5l9 9M18.5 9.5l-9 9"/></svg><span>עוד אין לך עמוד, ואת מתחילה מאפס</span></li>
+        <li><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M9.5 9.5l9 9M18.5 9.5l-9 9"/></svg><span>עוד לא יודעת לערוך סרטון בעצמך</span></li>
+      </ul>
+    </div>
+    <p class="fit-stop rv">זיהית את עצמך בשורות האלה - עדיף לעצור כאן.</p>
+    <div class="fit-box fit-yes rv">
+      <h3>ואם את:</h3>
+      <ul>
+        <li><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M8.5 14.5l3.8 3.8 7.4-8"/></svg><span>מעלה תוכן אוכל באופן קבוע, והעמוד עוד לא מכניס לך כסף אמיתי</span></li>
+        <li><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M8.5 14.5l3.8 3.8 7.4-8"/></svg><span>עובדת כמו עסק, ומרוויחה כמו תחביב</span></li>
+        <li><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M8.5 14.5l3.8 3.8 7.4-8"/></svg><span>רוצה מוצר משלך, גם אם את לא טכנולוגית ואף פעם לא מכרת כלום</span></li>
+      </ul>
+    </div>
+    <p class="fit-end rv"><span class="marker full">אז זה בדיוק בשבילך.</span></p>
+    <a class="btn rv" href="#price">עדי, אני בפנים!<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+  </div>
+</section>
+
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 class="faq-title" data-words>מה ששואלות אותי <span class="neon">הכי הרבה</span></h2>
+    <div class="qa-list">
+      <details class="qa rv"><summary><span>שילמתי, מה עכשיו?</span><i></i></summary><p>איזה כיף שהצטרפת להזדמנות חד פעמית! לאחר התשלום, מייל עם הגישה לתוכנית כבר בדרך אלייך. בנוסף, אני יוצרת איתך קשר, ומשם אני מסבירה לך איך מתחילים.</p></details>
+      <details class="qa rv"><summary><span>התשלום מאובטח? אפשר בתשלומים?</span><i></i></summary><p>הכי בטוח שיש. אפשר לשלם בתשלום אחד, או ב-3 תשלומים קלילים של 199 ₪.</p></details>
+      <details class="qa rv"><summary><span>מה בדיוק מקבלים, ולכמה זמן?</span><i></i></summary><p>13 פרקים מוקלטים, 43 שיעורים, שנשארים פתוחים בשבילך ללא הגבלת זמן. 2 פגישות אישיות בזום בחודש הראשון, ווואטסאפ ישיר אליי לאורך 30 הימים. ובגלל שאני מלווה כל אחת אישית, יש רק 10 מקומות.</p></details>
+      <details class="qa rv"><summary><span>האם זה ליווי פרונטלי או דיגיטלי?</span><i></i></summary><p>הליווי היברידי: קורס דיגיטלי, ואיתו 2 פגישות אישיות איתי בזום. אין מפגשים פיזיים.</p></details>
+      <details class="qa rv"><summary><span>אם אני מתחילה מ-0, זה מתאים לי?</span><i></i></summary><p>אם יש לך עמוד פעיל בנישה של אוכל או מתכונים - כן. גם בלי ניסיון במכירות, בלי ניסיון בעסקים ובלי רקע טכנולוגי. בפרק 2 פותחות עסק ומתחילות לקבל תשלומים, וקלוד עושה איתך את העבודה. גם אני התחלתי מעמוד אוכל, והיום הקורסים שלי עברו 400 רכישות.</p></details>
+      <details class="qa rv"><summary><span>יש כבר הרבה קורסים ברשת. למה שיקנו דווקא ממני?</span><i></i></summary><p>העוקבות שלך לא מחפשות "קורס", הן מחפשות אותך - את התוכן והסגנון שהן כבר אוהבות. ואנחנו הולכות ללמוד ביחד איך לבנות מזה מוצר שהן ירצו לקנות.</p></details>
+      <details class="qa rv"><summary><span>תוך כמה זמן אפשר להרוויח?</span><i></i></summary><p>המטרה: מוצר משלך באוויר תוך 30 יום. מתי מגיעה המכירה הראשונה - זה תלוי ברעיון שלך ובקצב שלך.</p></details>
+      <details class="qa rv"><summary><span>ומה אם אתקע, או שכבר ניסיתי ולא הצלחתי?</span><i></i></summary><p>כותבת לי בוואטסאפ, ופותרות את זה ביחד. בשביל זה אני פה: את יכולה להתייעץ איתי על הכול, ואני אעזור לך להגיע להצלחה.</p></details>
+    </div>
+    <a class="btn rv" href="#price">עדי, אני בפנים!<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+  </div>
+</section>
+
+
+<section class="msg sheet" id="msg">
+  <div class="wrap">
+    <h2 class="msg-title" data-words>מסר אישי <span class="neon">ממני</span></h2>
+    <div class="msg-body">
+      <p class="rv"><b class="msg-open">צפיות לא משלמות חשבונות.</b><br>גם לא שמירות, וגם לא "מתכון!" בתגובות.<br>את יכולה להעלות סרטון כל יום, להגיע למיליוני צפיות - ועדיין לא להרוויח מהעמוד שקל.</p>
+      <p class="rv big">חושבים שהכסף יגיע כשהעמוד יהיה גדול מספיק. אבל זה הפוך: <span class="marker">הכסף מגיע כשיש לך משהו <span class="nb">משלך למכור.</span></span></p>
+      <p class="rv">ואת כבר עושה את החלק הכי קשה. את מצלמת, עורכת, עונה לתגובות, ומחר מתחילה מחדש. ויש לך עוקבות ששומרות כל מתכון שלך.</p>
+      <p class="rv">מה שחסר לך זה לא עוד צפיות. זה <b>מוצר משלך</b>, שהקהל הזה יוכל סוף סוף לקנות ממך.</p>
+      <p class="rv big">תחשבי על הרגע הזה:<br>הטלפון מצפצף. עוד מכירה.<br>של מוצר שלך, עם השם שלך, שבנית בעצמך.</p>
+      <p class="rv">ואת ממשיכה להעלות את המתכונים שאת אוהבת - רק שעכשיו הם גם בונים לך עסק.</p>
+      <p class="rv">אני לא מבטיחה לך סכום, כי זה תלוי ברעיון שלך ובקצב שלך.<br>מה שאני כן יודעת: גם לי לא היו מאות אלפי עוקבות, ואף אחד לא הראה לי את הדרך. בניתי אותה צעד אחרי צעד. <b class="nb">ואם אני הצלחתי - גם את יכולה.</b></p>
+    </div>
+    <p class="msg-end rv">את לא צריכה לחכות שמישהו יבחר בך.<br><span class="marker full">את יכולה לבחור בעצמך.</span></p>
+    <p class="msg-with rv">ואני כאן כדי לעשות את הדרך הזו איתך, עד שהמוצר שלך באוויר.</p>
+    <a class="btn rv" href="#price">עדי, אני בפנים!<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+  </div>
+</section>
+
+
+<section class="vs sheet" id="vs">
+  <div class="wrap">
+    <h2 class="vs-title" data-words>אותו עמוד. אותו תוכן. אותן שעות. <span class="neon">תוצאה אחרת לגמרי.</span></h2>
+    <div class="vs-list">
+      <div class="vs-card vs-wait rv">
+        <h3>יוצרת תוכן שמחכה לשיתוף פעולה:</h3>
+        <p>מצלמת, עורכת ומעלה ריל.<br>עונה לתגובות, ושולחת מתכונים בהודעות.<br>ומחכה שמותג יפנה אליה.</p>
+        <div class="vs-sum"><p><b>הזמן שהיא נותנת לעמוד:</b> <span class="nb">כל יום.</span></p><p><b>מה נכנס לה לחשבון:</b> מוצר במתנה, או כמה מאות שקלים, כשמגיע שיתוף פעולה.</p></div>
+      </div>
+      <div class="vs-card vs-own rv">
+        <h3>יוצרת תוכן עם מוצר משלה:</h3>
+        <p>מצלמת, עורכת ומעלה את אותו ריל.<br>אבל לה יש מה להציע: מוצר שהעוקבות שלה כבר רוצות.<br>וכל "מתכון!" בתגובות הוא עוד קונה שמחכה לה.</p>
+        <div class="vs-sum"><p><b>הזמן שהיא נותנת לעמוד:</b> בדיוק <span class="nb">אותו זמן.</span></p><p><b>מה נכנס לה לחשבון:</b> מכירות של מוצר משלה, <span class="nb">גם בשלוש בלילה.</span></p></div>
+      </div>
+    </div>
+    <p class="vs-jump rv">ועכשיו, תני לי לקחת אותך <span class="nb">שנה קדימה.</span></p>
+    <div class="vs-year">
+      <div class="vs-card vs-wait rv"><h3>היוצרת שמחכה:</h3><p>עוד שנה של סרטונים, אולי עוד מיליון צפיות.<br>ועדיין מחכה לשיתוף הפעולה הבא.</p></div>
+      <div class="vs-card vs-own rv"><h3>היוצרת עם המוצר:</h3><p>עוד שנה של סרטונים, וכל סרטון מביא אליה קונות חדשות.<br>היא כבר לא מחכה שמישהו יבחר בה. <b>יש לה עסק.</b></p></div>
+    </div>
+    <p class="vs-end rv">ההבדל ביניהן הוא לא הכישרון, לא כמות העוקבות ולא הזמן. <span class="marker full">רק מוצר אחד משלה.</span></p>
+    <p class="vs-go rv">ואם את רוצה להיות היוצרת השנייה -</p>
+    <a class="btn rv" href="#price">עדי, אני בפנים!<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+  </div>
+</section>
+
+<section class="recap sheet" id="recap">
+  <div class="wrap">
+    <h2 class="recap-title" data-words>אז בואי נעשה סדר…</h2>
+    <p class="recap-intro rv">מהשיעור הראשון ועד שהמוצר שלך באוויר, זה מה שתקבלי ב-<bdi class="nb">SELF MADE AI</bdi>:</p>
+    <div class="recap-box rv">
+      <h3>13 פרקים מוקלטים:</h3><ul><li><span>פרק 1: יוצאות לדרך</span><b class="tag">כלול</b></li><li><span>פרק 2: מעמוד תוכן לעסק ראשון</span><b class="tag">כלול</b></li><li><span>פרק 3: מה הקהל שלך מוכן לשלם לך עליו?</span><b class="tag">כלול</b></li><li><span>פרק 4: רעיון אחד שהקהל שלך כבר רוצה</span><b class="tag">כלול</b></li><li><span>פרק 5: למה שיקנו דווקא ממך?</span><b class="tag">כלול</b></li><li><span>פרק 6: מהידע שלך - לקורס</span><b class="tag">כלול</b></li><li><span>פרק 7: המוצר הראשון שלך נולד</span><b class="tag">כלול</b></li><li><span>פרק 8: השיעורים מקבלים גימור</span><b class="tag">כלול</b></li><li><span>פרק 9: המוצר שלך מוכן לקונות</span><b class="tag">כלול</b></li><li><span>פרק 10: העסק שלך מוכר גם כשלא עובדים</span><b class="tag">כלול</b></li><li><span>פרק 11: לא תלויים יותר רק באלגוריתם</span><b class="tag">כלול</b></li><li><span>פרק 12: העסק שלך יוצא לעולם</span><b class="tag">כלול</b></li><li><span>פרק 13: זה העסק שלך - וזאת רק ההתחלה</span><b class="tag">כלול</b></li></ul>
+      <h3>הליווי האישי שלי:</h3><ul><li><span>שיחת פתיחה קצרה בזום, שבה קובעות יעד ותאריך</span><b class="tag">כלול</b></li><li><span>פגישה אישית של שעה בזום, שבה מדייקות את המוצר ואת ההצעה שלך + <span class="marker full">פגישה אישית נוספת - בונוס המהירות, אם המוצר שלך עולה לאוויר בחודש הראשון</span></span><b class="tag">כלול</b></li><li><span>וואטסאפ ישיר אליי לאורך 30 הימים</span><b class="tag">כלול</b></li></ul>
+      <h3>ו-4 בונוסים:</h3><ul><li><span>בונוס 01: בונוס המהירות - פגישת ליווי אישית נוספת איתי, אם המוצר שלך עולה לאוויר בחודש הראשון</span><b class="tag">שווי 500&nbsp;₪</b></li><li><span>בונוס 02: בונה דפי המכירה האישי של העסק שלך - מבוסס AI</span><b class="tag">שווי 1,500&nbsp;₪</b></li><li><span>בונוס 03: ספריית המוקאפים המקצועית של העסק</span><b class="tag">שווי 197&nbsp;₪</b></li><li><span>בונוס 04: בנק התבניות להקמת העסק</span><b class="tag">שווי 450&nbsp;₪</b></li></ul>
+    </div>
+    <div class="recap-price rv">
+      <p class="rc-val">השווי הכולל: <span class="nb">5,991 ₪</span></p>
+      <p class="rc-pr">המחיר שלך הוא רק: <span class="nb">597 ₪</span></p>
+      <p class="rc-pay">או 3 תשלומים קלילים של <span class="nb">199 ₪</span></p>
+      <p class="rc-sc">10 מקומות בלבד, ואז ההרשמה נסגרת.</p>
+    </div>
+    
+    <form class="pr-form rv recap-form" action="https://secure.cardcom.solutions/EA/EA5/3pq60MGyU6CRpsmFtemFA/PaymentSP" method="get" onsubmit="try{fbq('track','InitiateCheckout',{content_name:'SELF MADE AI',content_ids:['self-made-ai'],content_type:'product',value:597,currency:'ILS',num_items:1})}catch(e){}location.href=this.action;return false">
+      <h3>לאיזה מייל לשלוח את <bdi class="nb">SELF MADE AI</bdi>?</h3>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l6 6 6-6M6 12l6 6 6-6"/></svg>
+      <input type="email" required placeholder="המייל שלך" aria-label="המייל שלך">
+      <label class="consent"><input type="checkbox" required><span>אני מאשרת לקבל מעדי עזרא מיילים שיווקיים. אפשר לבטל בכל רגע, בלחיצה על הקישור שבתחתית כל מייל.</span></label>
+      <button class="btn" type="submit">עדי, אני בפנים!<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="cards" aria-label="אפשר לשלם בכרטיסי אשראי"><img class="sq" src="img/cards/diners.png" alt="דיינרס"><img src="img/cards/cal.png" alt="כאל"><img class="sq" src="img/cards/isracard.png" alt="ישראכרט"><img class="sq" src="img/cards/amex.png" alt="אמריקן אקספרס"><img src="img/cards/mastercard.png" alt="מאסטרקארד"><img src="img/cards/visa.png" alt="ויזה"></div>
+      <div class="cards wallets" aria-label="אפשר לשלם גם בביט, Apple Pay ו-Google Pay"><img src="img/cards/bit.svg" alt="ביט"><img src="img/cards/applepay.svg" alt="Apple Pay"><img src="img/cards/googlepay.svg" alt="Google Pay"></div>
+    </form>
+  </div>
+</section>
+<a class="btn float" id="float" href="#price">עדי, אני בפנים!<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+<footer class="note"><a href="terms.html">תקנון ותנאי רכישה</a> · <a href="privacy.html">מדיניות פרטיות</a> · © עדי עזרא</footer>
+
+<script>
+// מילים בכותרות - כל מילה קופצת בנפרד
+document.querySelectorAll('[data-words]').forEach(el=>{
+  let i=0;
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}
+        const s=document.createElement('span');s.className='w';s.textContent=t;s.style.transitionDelay=(i++*0.07)+'s';f.append(s)});
+      c.replaceWith(f)} else walk(c)})};
+  walk(el);
+});
+// כניסות בגלילה
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+  e.target.querySelectorAll('.marker,.draw').forEach(m=>m.classList.add('in'));
+  const c=e.target.querySelector('[data-count]');if(c&&!c.dataset.done){c.dataset.done=1;count(c)}
+  io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv,[data-words],.marker,.lie,.path,.st').forEach(el=>io.observe(el));
+// שיתופי פעולה ומכירות - קופצים מיד כשמגיעים לחלק
+const now=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');now.unobserve(e.target)}}));
+document.querySelectorAll('.offers,.sales').forEach(el=>now.observe(el));
+// תור: כל פריט בתורו, גם אם כמה מגיעים ביחד
+function queue(gap,fn){let t=0;return el=>{const w=Math.max(0,t-performance.now());t=performance.now()+w+gap;setTimeout(()=>fn(el),w)}}
+// "אמרו לנו" - כל משפט נמחק בנפרד, בגלילה
+const cut=queue(700,el=>el.classList.add('cut'));
+const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cut(e.target);lio.unobserve(e.target)}}),{rootMargin:'0px 0px -40% 0px'});
+document.querySelectorAll('.lie').forEach(el=>lio.observe(el));
+// היתרונות - וי גדול ומסגרת זוהרת, וחוזר
+const glow=queue(1000,el=>{el.classList.add('hot');setTimeout(()=>el.classList.remove('hot'),900)});
+const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){glow(e.target);bio.unobserve(e.target)}}),{rootMargin:'-40% 0px -40% 0px'});
+document.querySelectorAll('.ben').forEach(el=>bio.observe(el));
+// קלוד עובד - מילים מתחלפות וכוכבית מסתובבת, כמו בקלוד קוד
+(()=>{const w=document.querySelector('.cc-w'),k=document.querySelector('.spk');if(!w)return;
+  const words=['Manifesting…','Thinking…','Typing…','Building…','Cooking…','Working…'],g=['·','✢','✳','✶','✻','✽','✻','✶','✳','✢'];let i=0,j=0;
+  setInterval(()=>{k.textContent=g[j++%g.length]},120);
+  setInterval(()=>{w.style.opacity=0;setTimeout(()=>{w.textContent=words[++i%words.length];w.style.opacity=1},250)},1900)})();
+function count(el){const to=+el.dataset.count,d=+el.dataset.dec||0,t0=performance.now(),dur=1600;
+  const st=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+// למי זה מתאים - כל שורה בתורה: X מצטייר ומתעמעם, וי מצטייר וזוהר
+const fitq=queue(650,el=>el.classList.add('on'));
+const fio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fitq(e.target);fio.unobserve(e.target)}}),{rootMargin:'0px 0px -30% 0px'});
+document.querySelectorAll('.fit-box li').forEach(el=>fio.observe(el));
+// פס התקדמות
+const pr=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;pr.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-innerHeight))+')'},{passive:true});
+// כפתור צף - מופיע אחרי הכפתור הראשון, ונעלם כשיש כפתור אחר על המסך או בחלק המחיר והטופס
+(()=>{const f=document.getElementById('float'),first=document.getElementById('cta1'),hide=[...document.querySelectorAll('.btn:not(.float),#price,.recap form,footer')];
+  const up=()=>{const vh=innerHeight,passed=first.getBoundingClientRect().bottom<0;
+    f.classList.toggle('show',passed&&!hide.some(e=>{const r=e.getBoundingClientRect();return r.top<vh&&r.bottom>0}))};
+  addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()})();
+</script>
+</body>
+</html>
