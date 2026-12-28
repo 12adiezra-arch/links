@@ -96,8 +96,8 @@
 fbq('init','960288163443597');
 fbq('init','2158428955066972');
 fbq('track','PageView');
-(function(){var k='adi-purchase-tray';var done=false;try{done=sessionStorage.getItem(k)==='1';}catch(e){}
-if(!done){fbq('track','Purchase',{value:57,currency:'ILS',content_name:'מגש של מיליון דולר',content_ids:['tray-course'],content_type:'product',num_items:1});try{sessionStorage.setItem(k,'1');}catch(e){}}})();
+(function(){var k='adi-purchase-tray';var done=false;try{done=(Date.now()-(+localStorage.getItem(k)||0))<2592e6;}catch(e){}
+if(!done){fbq('track','Purchase',{value:57,currency:'ILS',content_name:'מגש של מיליון דולר',content_ids:['tray-course'],content_type:'product',num_items:1});try{localStorage.setItem(k,String(Date.now()));}catch(e){}}})();
 </script>
 </head>
 <body>

@@ -103,8 +103,8 @@
 fbq('init','960288163443597');
 fbq('init','2158428955066972');
 fbq('track','PageView');
-(function(){var k='adi-purchase-bundle3';var done=false;try{done=sessionStorage.getItem(k)==='1';}catch(e){}
-if(!done){fbq('track','Purchase',{value:157,currency:'ILS',content_name:'מבצע 3 קורסים + ספר מתכונים',content_ids:['bundle-3-courses'],content_type:'product',num_items:1});try{sessionStorage.setItem(k,'1');}catch(e){}}})();
+(function(){var k='adi-purchase-bundle3';var done=false;try{done=(Date.now()-(+localStorage.getItem(k)||0))<2592e6;}catch(e){}
+if(!done){fbq('track','Purchase',{value:157,currency:'ILS',content_name:'מבצע 3 קורסים + ספר מתכונים',content_ids:['bundle-3-courses'],content_type:'product',num_items:1});try{localStorage.setItem(k,String(Date.now()));}catch(e){}}})();
 </script>
 </head>
 <body>

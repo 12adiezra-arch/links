@@ -46,8 +46,8 @@ bdi{unicode-bidi:isolate}
 fbq('init','960288163443597');
 fbq('init','2158428955066972');
 fbq('track','PageView');
-(function(){var k='adi-purchase-self-made-ai',d=false;try{d=sessionStorage.getItem(k)==='1'}catch(e){}
-if(!d){fbq('track','Purchase',{content_name:'SELF MADE AI',content_ids:['self-made-ai'],content_type:'product',value:597,currency:'ILS',num_items:1});try{sessionStorage.setItem(k,'1')}catch(e){}}})();
+(function(){var k='adi-purchase-self-made-ai',d=false;try{d=(Date.now()-(+localStorage.getItem(k)||0))<2592e6}catch(e){}
+if(!d){fbq('track','Purchase',{content_name:'SELF MADE AI',content_ids:['self-made-ai'],content_type:'product',value:597,currency:'ILS',num_items:1});try{localStorage.setItem(k,String(Date.now()))}catch(e){}}})();
 </script>
 </head>
 <body>
