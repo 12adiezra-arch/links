@@ -97,7 +97,13 @@ fbq('init','960288163443597');
 fbq('init','2158428955066972');
 fbq('track','PageView');
 (function(){var k='adi-purchase-tray';var done=false;try{done=(Date.now()-(+localStorage.getItem(k)||0))<2592e6;}catch(e){}
-if(!done){fbq('track','Purchase',{value:57,currency:'ILS',content_name:'מגש של מיליון דולר',content_ids:['tray-course'],content_type:'product',num_items:1});try{localStorage.setItem(k,String(Date.now()));}catch(e){}}})();
+// 31.12.2026: a restored/reloaded page is not a purchase. x = extra field NAMES only (no personal data), readable in Meta's hourly event stats.
+var x={},nt='unknown';try{nt=performance.getEntriesByType('navigation')[0].type;}catch(e){}
+if(nt==='reload'||nt==='back_forward')done=true;
+try{x['nav_'+nt]=1;var r=document.referrer;x[r?(/cardcom/.test(r)?'ref_cardcom':'ref_other'):'ref_none']=1;x[window.top===window?'in_top':'in_frame']=1;x[/Instagram/.test(navigator.userAgent)?'app_ig':/FBAN|FBAV/.test(navigator.userAgent)?'app_fb':'app_browser']=1;
+location.search.slice(1).split('&').slice(0,8).forEach(function(p){var n=p.split('=')[0].replace(/[^A-Za-z0-9_]/g,'').slice(0,24);if(n)x['q_'+n]=1;});
+var c=(document.cookie.match(/(?:^|; )_fbc=([^;]+)/)||[])[1],s='src_direct';if(c){c=decodeURIComponent(c).split('.').slice(3).join('.').split('_aem_')[0].replace(/-/g,'+').replace(/_/g,'/').replace(/[^A-Za-z0-9+\/]/g,'');s='src_link';for(var i=0;i<4;i++){var y=c.slice(i);y=y.slice(0,y.length-y.length%4);if(atob(y).indexOf('adid')>-1)s='src_ad';}}x[s]=1;}catch(e){x.src_error=1;}
+if(!done){fbq('track','Purchase',Object.assign(x,{value:57,currency:'ILS',content_name:'מגש של מיליון דולר',content_ids:['tray-course'],content_type:'product',num_items:1}));try{localStorage.setItem(k,String(Date.now()));}catch(e){}}})();
 </script>
 </head>
 <body>
